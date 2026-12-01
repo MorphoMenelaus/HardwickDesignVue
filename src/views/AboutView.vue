@@ -14,9 +14,9 @@ import ProfSkills from '@/components/ProfSkills.vue';
 		<h1 class="page-header amaranth">About Hardwick Web Design</h1>
 		<div class="two-panel-grid">
 			<div class="two-panel-item" id="contact">
-				<div class="form-header">
+				<!-- <div class="form-header">
 					<h2 class="amaranth text-center">Contact</h2>
-				</div>
+				</div> -->
 				<Contact />
 			</div>
 			<div class="two-panel-item">

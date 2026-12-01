@@ -39,7 +39,7 @@ const suggestedMessages = [
 	{
 		id: 2,
 		buttonText: 'Digital or Print Assets',
-		subject: 'I need some vivid praphic assets for a marketing campaign.',
+		subject: 'I need some vivid graphic assets for a marketing campaign.',
 		message: "I need to reinforce my business' identity and create digital assets, catalogs or brochures for products and services.",
 	},
 ];
@@ -170,18 +170,25 @@ onBeforeUnmount(() => {
 		<div id="contact">
 			<Notifications :notifyObject="notifyObject" />
 			<div class="wrapper">
+				<div class="contact-header">
+					<h2>Get a quote for your next project.</h2>
+					<p class="eyebrow">Start a Conversation</p>
+					<p class="lead">Tell me a bit about what you're building &mdash; or click a quick prompt below to get started.</p>
+				</div>
 				<form @submit.prevent="contactHandler" method="post">
-					<h4 class="amaranth">Get a quote for your next project.</h4>
-					<div class="input-group">
-						<label for="name" title="Name">Name</label>
-						<input v-model.trim="name" id="name" type="text" name="name" class="" maxlength="128" />
-					</div>
-					<div class="input-group">
-						<label for="email" title="Email">Email</label>
-						<input v-model.trim="email" id="email" type="text" name="email" class="" maxlength="128" />
+					<!-- <h4 class="amaranth">Get a quote for your next project.</h4> -->
+					<div class="flex-input">
+						<div class="input-group">
+							<label for="name" title="Name">Name</label>
+							<input v-model.trim="name" id="name" type="text" name="name" class="" maxlength="128" />
+						</div>
+						<div class="input-group">
+							<label for="email" title="Email">Email</label>
+							<input v-model.trim="email" id="email" type="text" name="email" class="" maxlength="128" />
+						</div>
 					</div>
 					<div class="suggestion-buttons" v-if="!isMobile">
-						<span>Suggested Messages:</span>
+						<span>Suggested Messages (Click to auto-fill):</span>
 						<div class="sugg-btn">
 							<button
 								type="button"
@@ -198,7 +205,15 @@ onBeforeUnmount(() => {
 
 					<div class="input-group">
 						<label for="subject" title="Subject">Subject</label>
-						<input v-model.trim="subject" id="subject" type="text" name="subject" class="" maxlength="128" />
+						<input
+							v-model.trim="subject"
+							id="subject"
+							type="text"
+							name="subject"
+							placeholder="What can I help you build?"
+							class=""
+							maxlength="128"
+						/>
 					</div>
 					<div class="input-group">
 						<label for="message" title="Message">Message</label>
@@ -210,6 +225,7 @@ onBeforeUnmount(() => {
 							@keyup="charCounter()"
 							type="text"
 							name="message"
+							placeholder="Share your goals, timeline, or current website URL..."
 							class=""
 						/>
 					</div>
@@ -219,7 +235,7 @@ onBeforeUnmount(() => {
 					</small>
 					<div class="button-group">
 						<button class="btn send email-icon" type="submit" title="Send email" @click.prevent="contactHandler" :disabled="disabled">
-							Send
+							Send Message
 						</button>
 					</div>
 				</form>
@@ -248,6 +264,23 @@ h4 {
 	text-align: center;
 }
 
+.eyebrow {
+	text-align: center;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #2563eb;
+	margin: 0.75rem 0;
+}
+
+.lead {
+	text-align: center;
+	font-size: 1.125rem;
+	color: #475569;
+	margin: 0;
+}
+
 form {
 	display: flex;
 	flex-direction: column;
@@ -259,6 +292,12 @@ form {
 	padding: 1em;
 	border-radius: 10px;
 	border: 1px #333 solid;
+}
+
+.flex-input {
+	display: flex;
+	gap: 1em;
+	width: 100%;
 }
 
 .input-group {
