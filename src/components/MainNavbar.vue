@@ -76,7 +76,7 @@ onUnmounted(() => {
 				<div class="menu">
 					<RouterLink to="/" title="Overview">Overview</RouterLink>
 					<RouterLink to="/websites" title="Custom Responsive Web Design & Development">Web Development</RouterLink>
-					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing</RouterLink>
+					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Marketing Assets</RouterLink>
 					<RouterLink to="/prototyping" title="3D Design, Animation, and Printing / Prototyping">3D&nbsp;Design / Prototyping</RouterLink>
 					<RouterLink to="/pdfs" title="Online and Print Catalog PDFs">Catalog&nbsp;PDFs</RouterLink>
 					<RouterLink to="/about" title="About">Contact / About</RouterLink>

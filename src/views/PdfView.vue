@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
 <template>
 	<main>
 		<div id="page-layout">
-			<h2 class="page-header amaranth">Product Catalogs & Tech Sheets</h2>
+			<h2 class="page-header amaranth">Periodical Catalogs & Tech Sheets</h2>
 			<p>
 				High-quality technical catalogs and brochures do more than showcase your products—they build industry authority. By aligning with
 				industry standards, your marketing materials will deliver the precise, high-level data that engineers and experts demand. Hardwick

@@ -55,16 +55,16 @@ onBeforeUnmount(() => {
 <template>
 	<main>
 		<div id="page-layout">
-			<h2 class="page-header amaranth">Technical Marketing & Design</h2>
+			<h2 class="page-header amaranth">Marketing &amp; Design for Tech Industries</h2>
 			<p>
-				Win over technical buyers with precision-engineered marketing materials. I design technical advertisements, catalogs and brochures
-				that meet rigid industry standards while delivering the advanced data your audience needs to trust your brand. Hardwick Design
-				partners with businesses across the tech and manufacturing sectors to turn complex product specifications into powerful sales tools.
-				I sweat the small stuff so you can reach new clients.
+				Win over technical clients with marketing materials created specifically for precision-engineered products. I design technical
+				advertising assets, catalogs and brochures that meet rigid industry standards while delivering the advanced data your audience needs
+				to trust your brand. Hardwick Design partners with businesses across the tech and manufacturing sectors to turn complex product
+				specifications into powerful sales tools. I sweat the small stuff so you can reach new clients.
 			</p>
 			<p>
-				Check out my <RouterLink to="/pdfs" title="Online and Print Catalog PDFs">PDF gallery</RouterLink> for catalogs and other tech
-				documentation examples.
+				Check out my <RouterLink to="/pdfs" title="Online and Print Catalog PDFs">PDF gallery</RouterLink> for full, yearly or quarterly
+				catalog examples and other tech documentation.
 			</p>
 		</div>
 		<div class="slideContainer" id="techMarketing">
@@ -85,6 +85,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+#page-layout a {
+	color: #b3dbff;
+}
+
 p {
 	text-indent: 1.5em;
 	margin-bottom: 0.5em;

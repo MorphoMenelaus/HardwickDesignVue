@@ -74,18 +74,6 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 	position: relative;
 }
 
-.section-header {
-	max-width: 46rem;
-	margin-bottom: 3rem;
-}
-
-.section-header h2 {
-	font-size: clamp(1.875rem, 3vw, 2.5rem);
-	font-weight: 800;
-	color: var(--text-primary);
-	margin: 0 0 0.75rem;
-}
-
 .lead {
 	font-size: 1.125rem;
 	color: var(--text-secondary);
@@ -134,6 +122,10 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 .framework-list strong,
 .process-list strong {
 	color: var(--text-primary);
+}
+
+.framework-list li {
+	font-weight: var(--font-weight-li);
 }
 
 .process-list li span {

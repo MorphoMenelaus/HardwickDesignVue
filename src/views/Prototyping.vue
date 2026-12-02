@@ -60,25 +60,25 @@ onBeforeUnmount(() => {
 <template>
 	<main>
 		<div id="page-layout">
-			<h2 class="page-header amaranth">3D Design, Animation & Printing / Prototyping</h2>
+			<h2 class="page-header amaranth">3D Renderings, Animation &amp; Prototyping</h2>
 		</div>
 		<div id="headline-container">
 			<CarouselProto />
 			<div id="description-container">
 				<h3 class="amaranth text-center">3D Modeling & Animation</h3>
-				<h4>Precision modeling for videos and functional prototypes</h4>
+				<h4>3D prototyping and animated renderings for promotional videos, advertising and prototype displays</h4>
 				<p>
 					What started as a love for 3D modeling and animation, has led to years working designing models and prototypes for manufacturing
 					and mock-ups for marketing. Making vectors and 3D models for CNC manufacturing was not how I started this journey but I found that
-					there is a demand for that.
+					there is a demand for that and I love it.
 				</p>
-				<p>Below on this page are some examples of some 3D printing I have been doing recently. I will update these periodically.</p>
 				<p>
 					I have extensive experience creating drawings for technical manuals, instruction diagrams, and parts-breakout diagrams. Check out
-					my Tech Marketing Design page for more examples.
+					my <RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing Design page</RouterLink> for
+					more examples.
 				</p>
-				<p>It's very satisfying to physically hold an object you just created in a computer.</p>
-				<div v-if="!isMobile">
+				<!-- <p>It's very satisfying to physically hold an object you just created in a computer.</p> -->
+				<!-- <div v-if="!isMobile">
 					<h4>My printer is capable of printing the following materials:</h4>
 					<div class="flex-list">
 						<ul>
@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
 							<li>TPU</li>
 						</ul>
 					</div>
-				</div>
+				</div> -->
 			</div>
 		</div>
 		<div class="slideContainer" id="techMarketing">
@@ -114,9 +114,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+#description-container a {
+	color: #b3dbff;
+}
+
+h3,
+h4 {
+	margin-bottom: 0.5em;
+}
+
 h4 {
 	font-size: 1.5em;
-	line-height: 2.2em;
+	line-height: 1.25;
 	text-align: center;
 }
 

@@ -14,11 +14,12 @@
 					<span class="work-type">Interactive Web Applications</span>
 					<h3>Multi-Role SaaS &amp; Application Suites</h3>
 					<p>
-						Architected and built full suites of single-page applications (Admin, Player, Cashier, and Reporting dashboards) with dynamic
-						role-based permissions and clean data visualization.
+						Architect and build full suites of single-page applications (User-facing client portals, Admin and Reporting dashboards) with
+						dynamic role-based permissions and clean data visualization.
 					</p>
 					<ul class="tech-tags">
 						<li>Vue 3</li>
+						<li>React</li>
 						<li>REST APIs</li>
 						<li>Role-Based UI</li>
 					</ul>
@@ -28,13 +29,14 @@
 					<span class="work-type">High-Conversion Marketing Sites</span>
 					<h3>Custom Brand &amp; Product Platforms</h3>
 					<p>
-						Designed responsive, accessible web platforms supporting over a hundred custom client sites—combining modern SEO schema, fast
-						load times, and tailored visual branding.
+						Design responsive, accessible web platforms supporting dozens of custom client sites—combining modern SEO schema, fast load
+						times, and tailored visual branding.
 					</p>
 					<ul class="tech-tags">
 						<li>Responsive UI</li>
+						<li>WCAG / ADA Accessibility</li>
 						<li>Technical SEO</li>
-						<li>ADA Accessibility</li>
+						<li>Multi-tenant Architecture</li>
 					</ul>
 				</article>
 
@@ -42,8 +44,8 @@
 					<span class="work-type">Visual &amp; Technical Communication</span>
 					<h3>Design Systems &amp; Product Collateral</h3>
 					<p>
-						Over a decade of graphic design and technical layout experience—ensuring your typography, brand assets, and user flows work
-						together seamlessly across web and print.
+						Over a decade of graphic design and technical layout experience—ensuring typography, brand assets, and user flows work together
+						seamlessly across web and print.
 					</p>
 					<ul class="tech-tags">
 						<li>UI/UX Design</li>

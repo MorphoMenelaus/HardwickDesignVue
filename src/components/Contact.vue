@@ -1,11 +1,7 @@
 <script setup>
-import { onMounted, ref, provide, inject, watch, onBeforeUnmount } from 'vue';
+import { ref, computed, provide, inject, watch, onMounted, onBeforeUnmount } from 'vue';
 import { sendAnalyticsEvent } from '@/dependencies/csh-libs.js';
 import Notifications from '@/components/Notifications.vue';
-
-const props = defineProps({
-	isMobile: Boolean,
-});
 
 const baseUrl = inject('baseUrl');
 const reCaptchaSiteKey = inject('reCaptchaSiteKey');
@@ -17,12 +13,7 @@ const notifyObject = ref({
 });
 const disabled = ref(false);
 const token = ref('');
-const name = ref('');
-const email = ref('');
-const subject = ref('');
-const message = ref('');
-const maxlength = 1024;
-const charRemaining = ref(maxlength);
+
 const suggestedMessages = [
 	{
 		id: 0,
@@ -44,32 +35,30 @@ const suggestedMessages = [
 	},
 ];
 
-const charCounter = () => {
-	let currCount = message.value.length;
-	if (charRemaining.value <= maxlength) charRemaining.value = maxlength - currCount;
+const MAX_CHARS = 1024;
+const selectedPromptId = ref(null);
+const form = ref({
+	name: '',
+	email: '',
+	phone: '',
+	subject: '',
+	message: '',
+});
+
+const remainingChars = computed(() => MAX_CHARS - form.value.message.length);
+
+const applySuggestedMessage = (item) => {
+	selectedPromptId.value = item.id;
+	form.value.subject = item.subject;
+	form.value.message = item.message;
 };
 
 const sendEmail = async () => {
 	showHideLoader(true);
 	disabled.value = true;
 	try {
-		let body = {
-			name: name.value,
-			email: email.value,
-			phone: '',
-			subject: subject.value,
-			message: message.value,
-			token: token.value,
-		};
-
-		if (!name.value || !email.value || !subject.value || !message.value) {
-			console.log('Please fill in all fields.');
-			notifyObject.value.message = 'Please fill in all fields.';
-			notifyObject.value.warning = true;
-			showHideLoader(false);
-			disabled.value = false;
-			return;
-		}
+		let body = form.value;
+		body.token = token.value;
 
 		let headerObj = new Headers();
 		headerObj.append('Content-Type', 'application/json; charset=utf-8');
@@ -94,11 +83,12 @@ const sendEmail = async () => {
 			notifyObject.value.message = data?.message || 'Email sent successfully.';
 			notifyObject.value.success = data?.success || true;
 			disabled.value = false;
-			name.value = '';
-			email.value = '';
-			subject.value = '';
-			message.value = '';
-			charRemaining.value = maxlength;
+			form.value.name = '';
+			form.value.email = '';
+			form.value.phone = '';
+			form.value.subject = '';
+			form.value.message = '';
+			selectedPromptId.value = null;
 			sendAnalyticsEvent('contact_email_sent', 'contact_about_page');
 		}
 	} catch (error) {
@@ -110,7 +100,7 @@ const sendEmail = async () => {
 	}
 };
 
-const contactHandler = async () => {
+const handleSubmit = async () => {
 	try {
 		// Ensure the reCAPTCHA API has finished loading globally
 		if (!window.grecaptcha || !window.grecaptcha.enterprise) {
@@ -140,15 +130,6 @@ const contactHandler = async () => {
 	}
 };
 
-const handleSuggestion = (msg) => {
-	subject.value = msg.subject;
-	message.value = msg.message;
-};
-
-watch(message, () => {
-	charCounter();
-});
-
 onMounted(() => {
 	if (!document.getElementById('recaptcha-script')) {
 		const script = document.createElement('script');
@@ -166,228 +147,255 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<div id="view-inner">
-		<div id="contact">
-			<Notifications :notifyObject="notifyObject" />
-			<div class="wrapper">
+	<section id="contact" class="contact-section">
+		<div class="container">
+			<div class="contact-wrapper">
+				<Notifications :notifyObject="notifyObject" />
 				<div class="contact-header">
-					<h2>Get a quote for your next project.</h2>
 					<p class="eyebrow">Start a Conversation</p>
+					<h2>Get a quote for your next project.</h2>
 					<p class="lead">Tell me a bit about what you're building &mdash; or click a quick prompt below to get started.</p>
 				</div>
-				<form @submit.prevent="contactHandler" method="post">
-					<!-- <h4 class="amaranth">Get a quote for your next project.</h4> -->
-					<div class="flex-input">
-						<div class="input-group">
-							<label for="name" title="Name">Name</label>
-							<input v-model.trim="name" id="name" type="text" name="name" placeholder="Your name..." class="" maxlength="128" />
+				<form class="contact-card" @submit.prevent="handleSubmit">
+					<div class="form-row-two">
+						<div class="form-group">
+							<label for="contact-name">Name</label>
+							<input id="contact-name" v-model="form.name" type="text" placeholder="Your name" required />
 						</div>
-						<div class="input-group">
-							<label for="email" title="Email">Email</label>
-							<input v-model.trim="email" id="email" type="text" name="email" placeholder="Your email..." class="" maxlength="128" />
+						<div class="form-group">
+							<label for="contact-email">Email</label>
+							<input id="contact-email" v-model="form.email" type="email" placeholder="Your email" required />
 						</div>
 					</div>
-					<div class="suggestion-buttons" v-if="!isMobile">
-						<span>Suggested Messages (Click to auto-fill):</span>
-						<div class="sugg-btn">
+					<div class="suggested-block">
+						<span class="suggested-label">Suggested Messages (Click to auto-fill):</span>
+						<div class="suggested-pills">
 							<button
+								v-for="item in suggestedMessages"
+								:key="item.id"
 								type="button"
-								v-for="msg in suggestedMessages"
-								:key="msg.id"
-								class="btn"
-								:title="msg.buttonText"
-								@click="handleSuggestion(msg)"
+								:class="['pill-btn', { active: selectedPromptId === item.id }]"
+								@click="applySuggestedMessage(item)"
 							>
-								{{ msg.buttonText }}
+								{{ item.buttonText }}
 							</button>
 						</div>
 					</div>
-
-					<div class="input-group">
-						<label for="subject" title="Subject">Subject</label>
-						<input
-							v-model.trim="subject"
-							id="subject"
-							type="text"
-							name="subject"
-							placeholder="What can I help you build?"
-							class=""
-							maxlength="128"
-						/>
+					<div class="form-group">
+						<label for="contact-subject">Subject</label>
+						<input id="contact-subject" v-model="form.subject" type="text" placeholder="What can I help you build?" required />
 					</div>
-					<div class="input-group">
-						<label for="message" title="Message">Message</label>
-						<small>(characters remaining: {{ charRemaining }})</small>
+					<div class="form-group">
+						<div class="label-row">
+							<label for="contact-message">Message</label>
+							<span class="char-count" :class="{ warning: remainingChars < 100 }"> {{ remainingChars }} characters remaining </span>
+						</div>
 						<textarea
-							v-model.trim="message"
-							id="message"
-							:maxlength="maxlength"
-							@keyup="charCounter()"
-							type="text"
-							name="message"
+							id="contact-message"
+							v-model="form.message"
+							rows="5"
+							:maxlength="MAX_CHARS"
 							placeholder="Share your goals, timeline, or current website URL..."
-							class=""
-						/>
+							required
+						></textarea>
 					</div>
-					<small class="text-center">
-						Your info will not be shared with anyone. See our
-						<router-link to="/about#privacy" title="Privacy Policy">Privacy Policy</router-link>.
-					</small>
-					<div class="button-group">
-						<button class="btn send email-icon" type="submit" title="Send email" @click.prevent="contactHandler" :disabled="disabled">
-							Send Message
+					<div class="form-footer">
+						<p class="privacy-note">
+							Your info will not be shared with anyone. See our
+							<RouterLink to="/about#privacy" title="Privacy Policy">Privacy Policy</RouterLink>.
+						</p>
+						<button type="submit" class="btn btn-primary submit-btn email-icon">
+							<span>Send Message</span>
 						</button>
 					</div>
 				</form>
 			</div>
 		</div>
-	</div>
+	</section>
 </template>
 
 <style scoped>
-#view-inner {
-	padding: 0;
+.contact-section {
+	padding: 5.5rem 0;
+	background: var(--bg-hero-gradient);
 }
 
-#contact {
-	position: relative;
-}
-
-.wrapper {
-	margin: auto;
-}
-
-h1,
-h2,
-h3,
-h4 {
-	text-align: center;
-}
-
-.eyebrow {
-	text-align: center;
-	font-size: 0.85rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color: #2563eb;
-	margin: 0.75rem 0;
-}
-
-.lead {
-	text-align: center;
-	font-size: 1.125rem;
-	color: #475569;
-	margin: 0;
-}
-
-form {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	width: 95%;
-	max-width: 36em;
-	margin: 0 auto;
-	font-size: 1em;
-	padding: 1em;
-	border-radius: 10px;
-	border: 1px #333 solid;
-}
-
-.flex-input {
-	display: flex;
-	gap: 1em;
-	width: 100%;
-}
-
-.input-group {
-	display: flex;
-	flex-direction: column;
-	margin-top: 1em;
-	width: 100%;
-}
-
-.suggestion-buttons {
-	display: flex;
-	flex-direction: column;
-	margin: 1em 0.5em -0.75em;
-	text-align: center;
-	width: 100%;
-}
-.sugg-btn {
-	display: flex;
-	flex-direction: column;
-}
-
-.suggestion-buttons button {
-	font-size: 0.8em;
-	padding: 0.25em 0.5em;
-}
-
-input,
-textarea {
-	font-size: 1em;
-}
-
-textarea {
-	min-height: 5em;
-	font-family: 'Roboto', sans-serif;
-}
-
-.send.btn {
-	padding: 0.75em 2em;
-	text-transform: uppercase;
+.two-panel-item .contact-section {
+	padding: 3rem 0;
+	border: 1px solid var(--border-color);
+	border-radius: 0.875rem;
 }
 
 .email-icon::after {
-	filter: invert(0.6);
+	top: 0.8em;
+	right: 1em;
 }
 
-.email-icon:hover::after {
-	filter: invert(0);
+.contact-wrapper {
+	position: relative;
+	max-width: 48rem;
+	margin: 0 auto;
 }
 
-button:disabled {
-	background-color: #808080;
-	color: #434343;
-	cursor: not-allowed;
+.contact-header {
+	text-align: center;
+	margin-bottom: 2.5rem;
 }
 
-.suggestion-buttons span {
+.contact-header h2 {
+	font-size: clamp(1.875rem, 3vw, 2.5rem);
+	font-weight: 800;
+	color: var(--text-primary);
+	margin: 0 0 0.75rem;
+}
+
+.contact-card {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-color);
+	border-radius: 1rem;
+	padding: 2.5rem;
+	box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 40rem) {
+	.contact-card {
+		padding: 1.5rem;
+	}
+}
+
+.form-row-two {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1.25rem;
+}
+
+.form-group {
+	margin-bottom: 1.5rem;
+}
+
+.form-group label {
+	display: block;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.45rem;
+}
+
+.label-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 0.45rem;
+}
+
+.label-row label {
+	margin-bottom: 0;
+}
+
+.char-count {
+	font-size: 0.825rem;
+	color: var(--text-muted);
+}
+
+.char-count.warning {
+	color: #dc2626;
+	font-weight: 600;
+}
+
+input[type='text'],
+input[type='email'],
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.75rem 1rem;
+	font-size: 1rem;
+	font-family: inherit;
+	color: var(--text-primary);
+	background-color: var(--input-bg);
+	border: 1px solid var(--border-color);
+	border-radius: 0.5rem;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.suggested-block {
+	background: var(--bg-subtle);
+	border: 1px solid var(--border-subtle);
+	border-radius: 0.75rem;
+	padding: 1.15rem 1.25rem;
+	margin-bottom: 1.5rem;
+	text-align: center;
+}
+
+.suggested-label {
+	display: block;
+	font-size: 0.8rem;
+	font-weight: 700;
 	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--text-muted);
+	margin-bottom: 0.75rem;
 }
 
-@media (max-width: 767px) {
-	.email-icon {
-		padding-right: 52px;
-	}
-
-	.email-icon::after {
-		top: 8px;
-		width: 24px;
-		height: 24px;
-	}
+.suggested-pills {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.65rem;
 }
 
-@media (min-width: 768px) {
-	form {
-		font-size: 1.3em;
-	}
-
-	.sugg-btn {
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-around;
-	}
+.pill-btn {
+	background: var(--bg-surface);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	padding: 0.5rem 1rem;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
 }
 
-@media (min-width: 1024px) {
-	#view-inner {
-		padding: 0 1em 1em;
-	}
+.pill-btn:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
 
-	form {
-		margin: 1em auto 0;
-	}
+.pill-btn.active {
+	background: var(--accent);
+	color: #ffffff;
+	border-color: var(--accent);
+}
+
+.form-footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 0.5rem;
+}
+
+.privacy-note {
+	font-size: 0.875rem;
+	color: var(--text-muted);
+	margin: 0;
+}
+
+.privacy-note a {
+	color: var(--accent);
+	text-decoration: underline;
+}
+
+.submit-btn {
+	padding: 0.85rem 2rem;
 }
 </style>

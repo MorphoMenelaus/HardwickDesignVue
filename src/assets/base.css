@@ -37,6 +37,7 @@
 
 	--color-heading: var(--vt-c-text-light-1);
 	--color-text: var(--vt-c-text-light-1);
+	--font-weight-li: 400;
 
 	--section-gap: 160px;
 	--header-bg: #c1eaff;
@@ -83,6 +84,7 @@
 
 	--color-heading: var(--vt-c-text-dark-1);
 	--color-text: var(--vt-c-text-dark-2);
+	--font-weight-li: 200;
 
 	--header-bg: #1d1933;
 	--header-bg-blend: color-burn;
