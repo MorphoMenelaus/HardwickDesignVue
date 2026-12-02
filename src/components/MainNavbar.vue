@@ -165,7 +165,7 @@ a.router-link-active {
 }
 
 .home-title a {
-	color: var(--vt-c-text-light-1) !important;
+	color: var(--text-secondary) !important;
 	text-decoration: none;
 	background-color: unset;
 	box-shadow: unset;
@@ -219,7 +219,7 @@ a.router-link-active {
 }
 
 .mobile .menu a {
-	color: #333;
+	color: var(--text-secondary);
 	margin-right: 0;
 	user-select: none;
 	width: 100%;

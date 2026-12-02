@@ -9,7 +9,7 @@
 					guesswork of cookie-cutter templates.
 				</p>
 				<div class="hero-actions">
-					<a href="#contact" class="btn btn-primary">Get a Project Quote</a>
+					<a href="#contact" class="btn btn-primary">Start Your Project</a>
 					<a href="#story-framework" class="btn btn-secondary">See How It Works</a>
 				</div>
 			</div>

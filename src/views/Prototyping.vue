@@ -115,6 +115,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 #description-container a {
+	color: inherit;
+}
+
+#description-container a:hover {
 	color: #b3dbff;
 }
 
