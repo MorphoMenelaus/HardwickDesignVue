@@ -1,11 +1,12 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue';
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel';
 import 'vue3-carousel/carousel.css';
 import slides from '@/dependencies/slidesBanner.json';
 
 const props = defineProps({
 	isMobile: Boolean,
+	windowWidth: Number,
 });
 
 const carousel = ref(null);
@@ -26,6 +27,17 @@ const config = {
 	// },
 };
 
+const createBreakpointConfig = () => {
+	// setup all the breakpoints to keep the icons even and consistent
+	let offset = 1000;
+	let breakItems = {};
+	let maxWidth = 3400; // max viewport width
+	for (let i = 300; i < maxWidth; i += 200) {
+		breakItems[i] = { itemsToShow: Math.round(i / offset), snapAlign: 'start' };
+	}
+	config.breakpoints = breakItems;
+};
+
 function shuffleArray(array) {
 	const newArray = [...array];
 	for (let i = newArray.length - 1; i > 0; i--) {
@@ -41,6 +53,10 @@ const keyHandler = (event) => {
 		carousel.value.prev();
 	}
 };
+
+// onBeforeMount(() => {
+// 	createBreakpointConfig();
+// });
 
 onMounted(() => {
 	shuffledSlides.value = shuffleArray(slides);

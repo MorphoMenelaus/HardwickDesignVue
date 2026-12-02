@@ -36,6 +36,6 @@ const copyright = `Copyright &copy;${new Date().getFullYear()} Chris Hardwick, A
 }
 
 .copyright {
-	margin-bottom: 0.5em;
+	margin-bottom: 1em;
 }
 </style>

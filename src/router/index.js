@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { sendAnalyticsEvent } from '@/dependencies/csh-libs.js';
-import HomeView from '../views/HomeView.vue';
+import LandingPage from '../views/LandingPage.vue';
 
 const router = createRouter({
 	history: createWebHistory(),
@@ -8,32 +8,32 @@ const router = createRouter({
 		{
 			path: '/',
 			name: 'home',
-			component: HomeView,
-			meta: { requiresAuth: false, title: 'Hardwick Web Design | Home' },
+			component: LandingPage,
+			meta: { requiresAuth: false, title: 'Hardwick Design | Home' },
 		},
 		{
 			path: '/websites',
 			name: 'Websites',
 			component: () => import('../views/Websites.vue'),
-			meta: { requiresAuth: false, title: 'Websites | Hardwick Web Design' },
+			meta: { requiresAuth: false, title: 'Websites | Hardwick Design' },
 		},
 		{
 			path: '/marketing',
 			name: 'Marketing',
 			component: () => import('../views/Marketing.vue'),
-			meta: { requiresAuth: false, title: 'Marketing | Hardwick Web Design' },
+			meta: { requiresAuth: false, title: 'Marketing | Hardwick Design' },
 		},
 		{
 			path: '/prototyping',
 			name: 'Prototyping',
 			component: () => import('../views/Prototyping.vue'),
-			meta: { requiresAuth: false, title: 'Prototyping | Hardwick Web Design' },
+			meta: { requiresAuth: false, title: 'Prototyping | Hardwick Design' },
 		},
 		{
 			path: '/pdfs',
 			name: 'PdfView',
 			component: () => import('../views/PdfView.vue'),
-			meta: { requiresAuth: false, title: 'PDFs | Hardwick Web Design' },
+			meta: { requiresAuth: false, title: 'PDFs | Hardwick Design' },
 		},
 		{
 			path: '/about',
@@ -42,13 +42,13 @@ const router = createRouter({
 			// this generates a separate chunk (About.[hash].js) for this route
 			// which is lazy-loaded when the route is visited.
 			component: () => import('../views/AboutView.vue'),
-			meta: { requiresAuth: false, title: 'About | Hardwick Web Design' },
+			meta: { requiresAuth: false, title: 'About | Hardwick Design' },
 		},
 		{
 			path: '/:pathMatch(.*)*',
 			name: 'NotFound',
 			component: () => import('@/views/NotFound.vue'),
-			meta: { title: '404 - Not Found | Hardwick Web Design' },
+			meta: { title: '404 - Not Found | Hardwick Design' },
 		},
 	],
 	scrollBehavior(to, from, savedPosition) {

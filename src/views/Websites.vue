@@ -7,7 +7,7 @@ defineProps({
 <template>
 	<main>
 		<div id="page-layout">
-			<h1 class="page-header amaranth">Custom Fully Resposive Web Development</h1>
+			<h1 class="page-header amaranth">Custom Responsive Web Design</h1>
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
@@ -19,7 +19,7 @@ defineProps({
 						<RouterLink to="/about#contact" title="Get a quote">Get&nbsp;a&nbsp;quote</RouterLink> for your next project, today.
 					</p>
 					<p>
-						This website was created using modern web standards and technologies that perform high on SEO and render fast, reponsive and
+						This website was created using modern web standards and technologies that perform high on SEO and render fast, responsive and
 						efficient user interfaces.
 					</p>
 					<p v-if="!isMobile">
@@ -46,9 +46,15 @@ defineProps({
 				<h2 class="panel-header amaranth">
 					<a href="https://gary.hardwick.design/" rel="noreferrer" title="Gary's Plastic Place" target="_blank">Gary's Plastic Place</a>
 				</h2>
-				<div class="panel-inner">
-					<iframe src="https://gary.hardwick.design/" title="Gary's Plastic Place Website" width="100%" height="600px"></iframe>
-				</div>
+				<p>
+					This client wanted to showcase their tradeshow, POP, and food service display cases while also showing the sheet plastic stock.
+				</p>
+				<p>Using modern JSON-LD and other technologies, this website has a very high SEO score.</p>
+				<picture>
+					<source srcset="/img/gpp_home.webp" type="image/webp" />
+					<source srcset="/img/gpp_home.jpg" type="image/jpeg" />
+					<img src="/img/gpp_home.jpg" class="website-image" alt="Gary's Plastic Place Website" />
+				</picture>
 			</div>
 			<div class="two-panel-item">
 				<h2 class="panel-header amaranth">
@@ -56,35 +62,35 @@ defineProps({
 					&mdash; loyal client since 2010
 				</h2>
 				<div class="panel-inner">
+					<p>I also provided them with a google maps location page and a contact form for a call to action.</p>
 					<p>
-						This client wanted to showcase their tradeshow, POP, and food service display cases while also showing the sheet plastic stock.
+						This websites was skillfully crafted with semantic HTML, CSS, and JavaScript. With support for accessibility, this website
+						conforms to WCAG Level AA &dash; ADA compliance
 					</p>
 					<picture>
 						<source srcset="/img/GPP.webp" type="image/webp" />
 						<source srcset="/img/GPP.jpg" type="image/jpeg" />
 						<img src="/img/GPP.jpg" class="website-image" alt="Gary's Plastic Place Website" />
 					</picture>
-					<p>I also provided them with a google maps location page and a contact form for a call to action.</p>
-					<p>
-						This websites was skillfully crafted with semantic HTML, CSS, and JavaScript. With support for accessibility, this website
-						conforms to WCAG Level AA &dash; ADA compliance
-					</p>
-					<p>Using modern JSON-LD and other technologies, this website has a very high SEO score.</p>
 				</div>
 			</div>
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item" v-if="!isMobile">
 				<h2 class="panel-header amaranth">
-					<a href="https://cshardwick.com/" rel="noreferrer" title="Chris Hardwick Frontend Developer" target="_blank"
-						>Chris Hardwick Frontend Developer</a
-					>
+					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank">CSH Photography Blog</a>
 				</h2>
-				<h4 class="amaranth">Mobile Friendly, Responsive, and Modern</h4>
 				<div class="panel-inner">
-					<div id="cshardwick-iframe">
-						<iframe src="https://cshardwick.com/" title="Chris Hardwick Frontend Developer"></iframe>
-					</div>
+					<p>
+						This photography blog is a WordPress&dash;based website. When a client prefers a WordPress CMS, that can be accommodated. Using
+						customized themes or a theme of your choice, any need can be met.
+					</p>
+					<p>I also consult on WordPress setups and customizations.</p>
+					<picture>
+						<source srcset="/img/CSSH.webp" type="image/webp" />
+						<source srcset="/img/CSSH.jpg" type="image/jpeg" />
+						<img src="/img/CSSH.jpg" class="website-image" alt="CSH Photography Website" />
+					</picture>
 				</div>
 			</div>
 			<div class="two-panel-item">
@@ -108,35 +114,6 @@ defineProps({
 				</div>
 			</div>
 		</div>
-		<div class="two-panel-grid">
-			<div class="two-panel-item" v-if="!isMobile">
-				<h2 class="panel-header amaranth">
-					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank">CSH Photography</a>
-				</h2>
-				<div class="panel-inner">
-					<iframe src="https://blog.chrisshardwick.com/" title="CSH Photography" width="100%" height="600px"></iframe>
-				</div>
-			</div>
-			<div class="two-panel-item">
-				<h2 class="panel-header amaranth">
-					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank"
-						>CSH Photography Photography Blog</a
-					>
-				</h2>
-				<div class="panel-inner">
-					<p>
-						This photography blog is a WordPress&dash;based website. When a client prefers a WordPress CMS, that can be accommodated. Using
-						customized themes or a theme of your choice, any need can be met.
-					</p>
-					<p>I also consult on WordPress setups and customizations.</p>
-					<picture>
-						<source srcset="/img/CSSH.webp" type="image/webp" />
-						<source srcset="/img/CSSH.jpg" type="image/jpeg" />
-						<img src="/img/CSSH.jpg" class="website-image" alt="CSH Photography Website" />
-					</picture>
-				</div>
-			</div>
-		</div>
 		<!-- <div class="two-panel-grid">
 			<div class="two-panel-item">
 				<h2 class="panel-header"></h2>
@@ -156,6 +133,16 @@ defineProps({
 </template>
 
 <style scoped>
+.panel-inner a,
+.panel-header a {
+	color: inherit;
+}
+
+.panel-inner a:hover,
+.panel-header a:hover {
+	color: #b3dbff;
+}
+
 #view {
 	padding: 0 1em;
 }
@@ -169,7 +156,7 @@ defineProps({
 
 .two-panel-item {
 	padding: 1em;
-	background-color: #e5f0fb;
+	background-color: var(--pdf-viewer-bg);
 	border: 1px solid rgba(0, 0, 0, 0.3);
 	border-radius: 0.8em;
 	height: 100%;

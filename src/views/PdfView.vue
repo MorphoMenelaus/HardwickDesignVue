@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
 <template>
 	<main>
 		<div id="page-layout">
-			<h2 class="page-header amaranth">Product Catalogs & Tech Sheets</h2>
+			<h2 class="page-header amaranth">Periodical Catalogs & Tech Sheets</h2>
 			<p>
 				High-quality technical catalogs and brochures do more than showcase your products—they build industry authority. By aligning with
 				industry standards, your marketing materials will deliver the precise, high-level data that engineers and experts demand. Hardwick
@@ -282,6 +282,24 @@ onBeforeUnmount(() => {
 </style>
 
 <style scoped>
+.btn {
+	margin: 0.5em 0;
+	padding: 0.7em 1em;
+	text-align: center;
+	text-overflow: ellipsis;
+	background-color: #e0e8f0;
+	box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.35);
+	border-radius: 0.5em;
+	overflow: hidden;
+	cursor: pointer;
+	user-select: none;
+}
+
+.btn:hover {
+	color: #ddd;
+	background-color: #185abc;
+}
+
 h2 {
 	text-align: center;
 }
@@ -310,7 +328,7 @@ p {
 #pdf-viewer-main {
 	margin: 1em;
 	padding: 1em;
-	background-color: rgb(255 255 255 / 30%);
+	background-color: var(--pdf-viewer-bg);
 	border: 1px rgb(0 0 0 / 45%) solid;
 	border-radius: 1em;
 }
@@ -337,7 +355,7 @@ canvas {
 
 .sidebar-container {
 	text-align: center;
-	background-color: #e0e8f0;
+	background-color: var(--pdf-sidebar-bg);
 	margin: 1em 1em 0;
 	padding: 0.5em;
 	border-radius: 0.5em;
@@ -364,7 +382,7 @@ canvas {
 	font-weight: bold;
 	border-radius: 0.2em;
 	border: 1px #333 solid;
-	background: linear-gradient(rgba(124, 172, 191, 0.7), rgba(212, 232, 230, 0.7) 75%);
+	background: var(--nav-bg);
 }
 
 .paging-buttons {
@@ -376,7 +394,7 @@ canvas {
 	font-weight: bold;
 	border-radius: 0.2em;
 	border: 1px #333 solid;
-	background: linear-gradient(rgba(124, 172, 191, 0.7), rgba(212, 232, 230, 0.7) 75%);
+	background: var(--nav-bg);
 }
 
 #pageSelect {

@@ -37,6 +37,7 @@ const handleTouchEnd = (event) => {
 onMounted(() => {
 	app.value = document.getElementById('app');
 	app.value.addEventListener('click', (e) => {
+		if (!e?.target?.id) return;
 		if (e.target.id !== 'hamburger' && e.target.parentElement.id !== 'hamburger') mobileMenuShow.value = false;
 	});
 	window.addEventListener('scroll', handleScroll);
@@ -73,9 +74,9 @@ onUnmounted(() => {
 		>
 			<div class="nav-container">
 				<div class="menu">
-					<RouterLink to="/" title="Home">Home</RouterLink>
+					<RouterLink to="/" title="Overview">Overview</RouterLink>
 					<RouterLink to="/websites" title="Custom Responsive Web Design & Development">Web Development</RouterLink>
-					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing</RouterLink>
+					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Marketing Assets</RouterLink>
 					<RouterLink to="/prototyping" title="3D Design, Animation, and Printing / Prototyping">3D&nbsp;Design / Prototyping</RouterLink>
 					<RouterLink to="/pdfs" title="Online and Print Catalog PDFs">Catalog&nbsp;PDFs</RouterLink>
 					<RouterLink to="/about" title="About">Contact / About</RouterLink>
@@ -94,7 +95,7 @@ onUnmounted(() => {
 	border-bottom: 1px solid #eee;
 	color: var(--vt-c-text-light-3);
 	background-color: rgb(114, 168, 190);
-	background-image: linear-gradient(rgb(212, 232, 230), rgb(114, 168, 190) 90%);
+	background-image: var(--nav-bg);
 	box-shadow: rgba(0, 0, 0, 0.8) 0px 1px 5px;
 }
 
@@ -113,7 +114,7 @@ onUnmounted(() => {
 .menu {
 	display: flex;
 	align-items: center;
-	color: var(--vt-c-text-light-3);
+	color: var(--text-secondary);
 	text-transform: uppercase;
 	user-select: none;
 }
@@ -121,11 +122,11 @@ onUnmounted(() => {
 .menu a {
 	text-decoration: none;
 	padding: 0.6em 2em;
-	color: var(--vt-c-text-light-3);
+	color: var(--text-secondary);
 	border-left: 1px solid rgb(51, 51, 51);
 	border-right: 1px solid rgb(51, 51, 51);
 	background-color: rgb(118, 171, 191);
-	background-image: linear-gradient(rgb(212, 232, 230), rgb(114, 168, 190) 90%);
+	background-image: var(--nav-bg);
 	transition: background-color 0.3s;
 	cursor: pointer;
 }
@@ -180,7 +181,7 @@ a.router-link-active {
 	width: 100%;
 	height: 4.2em;
 	background-color: rgb(114, 168, 190);
-	background: linear-gradient(rgb(212, 232, 230), rgb(114, 168, 190) 90%);
+	background: var(--nav-bg);
 	box-shadow: 0px 1px 6px rgb(0 0 0 / 75%);
 	z-index: 2;
 	overflow: hidden;

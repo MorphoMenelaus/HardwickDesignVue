@@ -1,18 +1,45 @@
 @import './base.css';
 
 #view {
-	background: linear-gradient(rgb(114, 168, 190), rgb(219, 240, 219) 90%);
+	background: var(--view-bg);
 	position: relative;
-	box-shadow: rgb(18, 65, 135) 0px 4px 10px 1px;
+	box-shadow: rgb(18, 65, 135) 0px 3px 6px 0px;
 	min-height: calc(100vh - 14em);
 	overflow: hidden;
-	border-bottom: 2px solid red;
+	border-bottom: 2px solid rgb(255 0 170 / 50%);
 	z-index: 1;
 }
 
 #page-layout {
 	width: 95%;
 	margin: auto;
+}
+
+.section-container {
+	max-width: 78rem;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.section-header {
+	max-width: 46rem;
+	margin-bottom: 3rem;
+}
+
+.section-header h2 {
+	font-size: clamp(1.875rem, 3vw, 2.5rem);
+	font-weight: 800;
+	color: var(--text-primary);
+	margin: 0 0 0.75rem;
+}
+
+.eyebrow {
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--accent);
+	margin: 0 0 0.75rem;
 }
 
 .green {
@@ -35,21 +62,39 @@
 }
 
 .btn {
-	margin: .5em 0;
-	padding: .7em 1em;
-	text-align: center;
-	text-overflow: ellipsis;
-	background-color: #e0e8f0;
-	box-shadow: inset -2px -2px 5px rgba(0, 0, 0, .35);
-	border-radius: 0.5em;
-	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.875rem 1.75rem;
+	font-size: 1rem;
+	font-weight: 600;
+	border-radius: 0.5rem;
+	text-decoration: none;
+	border: none;
 	cursor: pointer;
-	user-select: none;
+	transition: all 0.2s ease;
 }
 
-.btn:hover {
-	color: #ddd;
-	background-color: #185abc;
+.btn-primary {
+	background-color: var(--accent);
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+	background-color: var(--accent-hover);
+	transform: translateY(-1px);
+}
+
+.btn-secondary {
+	background-color: var(--bg-surface);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+	background-color: var(--bg-tint);
 }
 
 .linkedin-icon,
@@ -93,21 +138,6 @@
 .fade-leave-to {
 	opacity: 0;
 }
-
-/* .slide-down-enter-active,
-.slide-down-leave-active {
-	transition: height .5s, opacity .2s ease;
-	height: auto;
-	opacity: 1;
-	interpolate-size: allow-keywords;
-}
-
-.slide-down-enter-from,
-.slide-down-leave-to {
-	transition: height .5s, opacity .2s ease .3s;
-	height: 0;
-	opacity: 0;
-} */
 
 /* Define the active transition behaviors */
 .slide-down-enter-active {
