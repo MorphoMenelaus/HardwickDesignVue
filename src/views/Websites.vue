@@ -22,7 +22,7 @@ defineProps({
 						This website was created using modern web standards and technologies that perform high on SEO and render fast, responsive and
 						efficient user interfaces.
 					</p>
-					<p v-if="!isMobile">
+					<p>
 						Here are some examples of Hardwick Design's responsive web development. These are shrunk down to fit the display box and are
 						meant as a functional representation. Please view full website to get a real sense of the site and it's responsiveness.
 					</p>
@@ -42,7 +42,7 @@ defineProps({
 			</div>
 		</div>
 		<div class="two-panel-grid">
-			<div class="two-panel-item" v-if="!isMobile">
+			<div class="two-panel-item">
 				<h2 class="panel-header amaranth">
 					<a href="https://gary.hardwick.design/" rel="noreferrer" title="Gary's Plastic Place" target="_blank">Gary's Plastic Place</a>
 				</h2>
@@ -76,7 +76,7 @@ defineProps({
 			</div>
 		</div>
 		<div class="two-panel-grid">
-			<div class="two-panel-item" v-if="!isMobile">
+			<div class="two-panel-item">
 				<h2 class="panel-header amaranth">
 					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank">CSH Photography Blog</a>
 				</h2>

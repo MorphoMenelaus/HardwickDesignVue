@@ -86,6 +86,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 #page-layout a {
+	color: inherit;
+}
+
+#page-layout a:hover {
 	color: #b3dbff;
 }
 
