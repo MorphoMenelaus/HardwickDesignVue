@@ -1,30 +1,18 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, provide, inject, watch, onMounted, onBeforeUnmount } from 'vue';
+import { sendAnalyticsEvent } from '@/dependencies/csh-libs.js';
+import Notifications from '@/components/Notifications.vue';
 
-const theme = ref('light');
-const toggleTheme = () => {
-	theme.value = theme.value === 'light' ? 'dark' : 'light';
-};
-
-const activeTab = ref('after');
-const examples = {
-	before: {
-		badge: 'Typical AI / Template Site',
-		headline: 'Welcome to Apex Logistics. We offer innovative supply chain solutions.',
-		subtext:
-			'With over 20 years of industry experience, our dedicated team provides reliable freight management and customized software for businesses nationwide.',
-		critique:
-			'Why it falls flat: Talks entirely about the company, relies on vague buzzwords, and forces the visitor to figure out how it actually helps them.',
-	},
-	after: {
-		badge: 'Story-Driven Custom Site',
-		headline: 'Stop Losing Margin to Delayed Shipments.',
-		subtext:
-			'Get real-time freight visibility and automated routing built around your warehouse workflow—so your team spends less time chasing tracking numbers and more time scaling.',
-		critique:
-			'Why it converts: Names the customer’s exact problem immediately, sets clear business stakes, and positions your service as the direct solution.',
-	},
-};
+const baseUrl = inject('baseUrl');
+const reCaptchaSiteKey = inject('reCaptchaSiteKey');
+const showHideLoader = inject('showHideLoader');
+const notifyObject = ref({
+	message: '',
+	success: false,
+	warning: false,
+});
+const disabled = ref(false);
+const token = ref('');
 
 const suggestedMessages = [
 	{
@@ -52,6 +40,7 @@ const selectedPromptId = ref(null);
 const form = ref({
 	name: '',
 	email: '',
+	phone: '',
 	subject: '',
 	message: '',
 });
@@ -64,20 +53,117 @@ const applySuggestedMessage = (item) => {
 	form.value.message = item.message;
 };
 
-const handleSubmit = () => {
-	console.log('Submitting inquiry:', form.value);
+const sendEmail = async () => {
+	showHideLoader(true);
+	disabled.value = true;
+	try {
+		let body = form.value;
+		body.token = token.value;
+
+		// if (!name.value || !email.value || !subject.value || !message.value) {
+		// 	console.log('Please fill in all fields.');
+		// 	notifyObject.value.message = 'Please fill in all fields.';
+		// 	notifyObject.value.warning = true;
+		// 	showHideLoader(false);
+		// 	disabled.value = false;
+		// 	return;
+		// }
+
+		let headerObj = new Headers();
+		headerObj.append('Content-Type', 'application/json; charset=utf-8');
+		let requestUrl = new URL('/api/mail', baseUrl);
+
+		let request = new Request(requestUrl.toString(), {
+			method: 'POST',
+			headers: headerObj,
+			body: JSON.stringify(body),
+		});
+
+		let response = await fetch(request);
+
+		if (!response.ok) {
+			throw new Error(`HTTP error! status: ${response.status}`);
+			notifyObject.value.message = 'Error sending email. Please try again later.';
+			notifyObject.value.success = false;
+		}
+
+		const data = await response.json();
+		if (data.success) {
+			notifyObject.value.message = data?.message || 'Email sent successfully.';
+			notifyObject.value.success = data?.success || true;
+			disabled.value = false;
+			form.value.name = '';
+			form.value.email = '';
+			form.value.phone = '';
+			form.value.subject = '';
+			form.value.message = '';
+			selectedPromptId.value = null;
+			sendAnalyticsEvent('contact_email_sent', 'contact_about_page');
+		}
+	} catch (error) {
+		console.error('Error posting data:', error.message);
+		notifyObject.value.message = 'Error sending email. Please try again later.';
+		notifyObject.value.success = false;
+	} finally {
+		showHideLoader(false);
+	}
 };
+
+const handleSubmit = async () => {
+	try {
+		// Ensure the reCAPTCHA API has finished loading globally
+		if (!window.grecaptcha || !window.grecaptcha.enterprise) {
+			console.error('reCAPTCHA script has not loaded yet.');
+			return;
+		}
+
+		// Wrap execution in grecaptcha.enterprise.ready to guarantee the library is initialized
+		window.grecaptcha.enterprise.ready(async () => {
+			try {
+				// Execute reCAPTCHA
+				token.value = await window.grecaptcha.enterprise.execute(reCaptchaSiteKey, {
+					action: 'sendEmail',
+				});
+
+				await sendEmail();
+			} catch (error) {
+				console.error('reCAPTCHA execution failed:', error);
+				notifyObject.value.message = 'Error verifying reCAPTCHA. Please try again later.';
+				notifyObject.value.success = false;
+			}
+		});
+	} catch (err) {
+		console.error('Email failed:', err);
+		notifyObject.value.message = 'Error sending email. Please try again later.';
+		notifyObject.value.success = false;
+	}
+};
+
+onMounted(() => {
+	if (!document.getElementById('recaptcha-script')) {
+		const script = document.createElement('script');
+		script.id = 'recaptcha-script';
+		script.src = `https://google.com/recaptcha/enterprise.js?render=${reCaptchaSiteKey}`;
+		script.async = true;
+		script.defer = true;
+		document.head.appendChild(script);
+	}
+});
+
+onBeforeUnmount(() => {
+	showHideLoader(false);
+});
 </script>
 
 <template>
-	<!-- SECTION 4: Modernized Contact & Discovery Form -->
 	<section id="contact" class="contact-section">
 		<div class="container">
 			<div class="contact-wrapper">
+				<Notifications :notifyObject="notifyObject" />
 				<div class="contact-header">
 					<p class="eyebrow">Start a Conversation</p>
 					<h2>Get a quote for your next project.</h2>
-					<p class="lead">Tell me a bit about what you're building—or click a quick prompt below to get started.</p>
+					<p class="lead">Tell me a bit about what you're building &mdash; or click a quick prompt below to get started.</p>
 				</div>
 				<form class="contact-card" @submit.prevent="handleSubmit">
 					<div class="form-row-two">
@@ -125,7 +211,7 @@ const handleSubmit = () => {
 					<div class="form-footer">
 						<p class="privacy-note">
 							Your info will not be shared with anyone. See our
-							<a href="/privacy-policy">Privacy Policy</a>.
+							<RouterLink to="/about#privacy" title="Privacy Policy">Privacy Policy</RouterLink>.
 						</p>
 						<button type="submit" class="btn btn-primary submit-btn">
 							<span>Send Message</span>
@@ -158,6 +244,7 @@ const handleSubmit = () => {
 	background: var(--bg-hero-gradient);
 }
 .contact-wrapper {
+	position: relative;
 	max-width: 48rem;
 	margin: 0 auto;
 }
@@ -244,6 +331,7 @@ textarea:focus {
 	border-radius: 0.75rem;
 	padding: 1.15rem 1.25rem;
 	margin-bottom: 1.5rem;
+	text-align: center;
 }
 .suggested-label {
 	display: block;
@@ -256,6 +344,7 @@ textarea:focus {
 }
 .suggested-pills {
 	display: flex;
+	justify-content: center;
 	flex-wrap: wrap;
 	gap: 0.65rem;
 }

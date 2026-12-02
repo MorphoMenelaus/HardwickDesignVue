@@ -169,7 +169,7 @@ defineProps({
 
 .two-panel-item {
 	padding: 1em;
-	background-color: #e5f0fb;
+	background-color: var(--pdf-viewer-bg);
 	border: 1px solid rgba(0, 0, 0, 0.3);
 	border-radius: 0.8em;
 	height: 100%;

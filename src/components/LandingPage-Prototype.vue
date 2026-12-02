@@ -22,6 +22,17 @@ const examples = {
 			'Why it converts: Names the customer’s exact problem immediately, sets clear business stakes, and positions your service as the direct solution.',
 	},
 };
+
+const scrollToId = (id) => {
+	const element = document.getElementById(id);
+	if (element) {
+		element.scrollIntoView({
+			behavior: 'smooth',
+			block: 'start',
+			inline: 'nearest',
+		});
+	}
+};
 </script>
 
 <template>

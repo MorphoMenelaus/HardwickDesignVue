@@ -1,0 +1,153 @@
+<script setup>
+import { ref } from 'vue';
+
+const activeTab = ref('after');
+const examples = {
+	before: {
+		badge: 'Typical AI / Template Site',
+		headline: 'Welcome to Apex Logistics. We offer innovative supply chain solutions.',
+		subtext:
+			'With over 20 years of industry experience, our dedicated team provides reliable freight management and customized software for businesses nationwide.',
+		critique:
+			'Why it falls flat: Talks entirely about the company, relies on vague buzzwords, and forces the visitor to figure out how it actually helps them.',
+	},
+	after: {
+		badge: 'Story-Driven Custom Site',
+		headline: 'Stop Losing Margin to Delayed Shipments.',
+		subtext:
+			'Get real-time freight visibility and automated routing built around your warehouse workflow—so your team spends less time chasing tracking numbers and more time scaling.',
+		critique:
+			'Why it converts: Names the customer’s exact problem immediately, sets clear business stakes, and positions your service as the direct solution.',
+	},
+};
+</script>
+
+<template>
+	<div class="comparison-box">
+		<div class="comparison-header">
+			<div>
+				<h3>See the Difference in Practice</h3>
+				<p>Toggle between a generic template headline and a story-driven approach:</p>
+			</div>
+			<div class="toggle-group" role="tablist" aria-label="Copy comparison">
+				<button
+					type="button"
+					role="tab"
+					:aria-selected="activeTab === 'before'"
+					:class="['toggle-btn', { active: activeTab === 'before' }]"
+					@click="activeTab = 'before'"
+				>
+					Before (Template)
+				</button>
+				<button
+					type="button"
+					role="tab"
+					:aria-selected="activeTab === 'after'"
+					:class="['toggle-btn', { active: activeTab === 'after' }]"
+					@click="activeTab = 'after'"
+				>
+					After (Story-Driven)
+				</button>
+			</div>
+		</div>
+
+		<div class="preview-pane" :class="activeTab">
+			<span class="preview-badge">{{ examples[activeTab].badge }}</span>
+			<h4 class="preview-headline">{{ examples[activeTab].headline }}</h4>
+			<p class="preview-subtext">{{ examples[activeTab].subtext }}</p>
+			<p class="preview-critique">{{ examples[activeTab].critique }}</p>
+		</div>
+	</div>
+</template>
+
+<style scoped>
+.comparison-box {
+	background: var(--bg-subtle);
+	border: 1px solid var(--border-color);
+	border-radius: 0.875rem;
+	padding: 2rem;
+	margin-bottom: 2.5rem;
+}
+.comparison-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+.comparison-header h3 {
+	margin: 0 0 0.25rem;
+	font-size: 1.25rem;
+	color: var(--text-primary);
+}
+.comparison-header p {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: 0.95rem;
+}
+.toggle-group {
+	display: inline-flex;
+	background: var(--bg-tint);
+	padding: 0.25rem;
+	border-radius: 0.5rem;
+	border: 1px solid var(--border-subtle);
+}
+.toggle-btn {
+	border: none;
+	background: transparent;
+	padding: 0.5rem 1rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--text-muted);
+	border-radius: 0.375rem;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+.toggle-btn.active {
+	background: var(--bg-surface);
+	color: var(--text-primary);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.preview-pane {
+	background: var(--bg-surface);
+	border-radius: 0.625rem;
+	padding: 1.75rem;
+	border-left: 4px solid var(--text-muted);
+	transition: border-color 0.2s ease;
+}
+.preview-pane.after {
+	border-left-color: var(--accent);
+}
+.preview-badge {
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: 0.5rem;
+	color: var(--text-muted);
+}
+.preview-pane.after .preview-badge {
+	color: var(--accent);
+}
+.preview-headline {
+	font-size: 1.5rem;
+	font-weight: 800;
+	color: var(--text-primary);
+	margin: 0 0 0.75rem;
+}
+.preview-subtext {
+	font-size: 1.05rem;
+	color: var(--text-secondary);
+	margin: 0 0 1.25rem;
+}
+.preview-critique {
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+	background: var(--bg-subtle);
+	padding: 0.75rem 1rem;
+	border-radius: 0.5rem;
+	margin: 0;
+}
+</style>

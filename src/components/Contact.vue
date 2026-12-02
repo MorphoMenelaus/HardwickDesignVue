@@ -180,11 +180,11 @@ onBeforeUnmount(() => {
 					<div class="flex-input">
 						<div class="input-group">
 							<label for="name" title="Name">Name</label>
-							<input v-model.trim="name" id="name" type="text" name="name" class="" maxlength="128" />
+							<input v-model.trim="name" id="name" type="text" name="name" placeholder="Your name..." class="" maxlength="128" />
 						</div>
 						<div class="input-group">
 							<label for="email" title="Email">Email</label>
-							<input v-model.trim="email" id="email" type="text" name="email" class="" maxlength="128" />
+							<input v-model.trim="email" id="email" type="text" name="email" placeholder="Your email..." class="" maxlength="128" />
 						</div>
 					</div>
 					<div class="suggestion-buttons" v-if="!isMobile">

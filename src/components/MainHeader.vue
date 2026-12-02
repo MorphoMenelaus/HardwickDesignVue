@@ -1,3 +1,17 @@
+<script setup>
+import { inject, ref } from 'vue';
+
+const props = defineProps({
+	theme: String,
+});
+
+const themeChanged = inject('themeChanged');
+const toggleTheme = () => {
+	let themeToApply = props.theme === 'light' ? 'dark' : 'light';
+	themeChanged(themeToApply); // Notify parent to toggle theme
+};
+</script>
+
 <template>
 	<header id="header">
 		<RouterLink to="/" title="Home" class="home-icon logo">
@@ -8,40 +22,49 @@
 			</picture>
 		</RouterLink>
 		<RouterLink to="/" title="Home">
-			<h1 class="header-h1 amaranth">Hardwick Web Design</h1>
+			<h1 class="header-h1 amaranth">Hardwick Design</h1>
 		</RouterLink>
-		<a href="https://linkedin.com/in/cs-hardwick" class="linkedin" title="Chris Hardwick on LinkedIn" target="_blank" rel="noreferrer">
-			<picture>
-				<source type="image/webp" srcset="/icons/LinkedIn_logo_initials.webp" />
-				<source type="image/png" srcset="/icons/LinkedIn_logo_initials.png" />
-				<img src="/icons/LinkedIn_logo_initials.png" class="logo" alt="Chris Hardwick on LinkedIn" />
-			</picture>
-		</a>
+		<div class="theme-bar">
+			<div class="theme-bar-inner">
+				<button
+					type="button"
+					class="theme-toggle"
+					:aria-label="`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`"
+					@click="toggleTheme"
+				>
+					<span v-if="theme === 'light'">🌙 Dark Mode</span>
+					<span v-else>☀️ Light Mode</span>
+				</button>
+			</div>
+		</div>
 	</header>
 </template>
 
 <style scoped>
 header {
-	background-color: #79c6ec;
+	color: var(--text-primary);
+	background-color: var(--header-bg);
 	background-image: url('/img/textureBG.webp');
 	background-image: image-set(url('/img/textureBG.webp') type('image/webp'), url('/img/textureBG.jpg') type('image/jpeg'));
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
+	background-blend-mode: var(--header-bg-blend);
 }
 
 #header {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1em;
+	/* padding: 1em; */
 	overflow: hidden;
 }
 
 h1 {
-	color: var(--vt-c-text-light-3);
+	/* color: var(--vt-c-text-light-3); */
+	color: inherit;
 	font-size: 3em;
-	font-weight: bold;
+	/* font-weight: bold; */
 	line-height: 1.8em;
 	text-transform: uppercase;
 }
@@ -55,8 +78,8 @@ h1 {
 }
 
 .logo {
-	width: 5em;
-	height: 5em;
+	width: 4.5rem;
+	height: 4.5rem;
 	object-fit: contain;
 }
 
@@ -70,5 +93,32 @@ h1 {
 a {
 	text-decoration: none;
 	color: inherit;
+}
+
+/* Theme Bar */
+.theme-bar {
+	position: absolute;
+	right: 1rem;
+}
+
+.theme-bar-inner {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.theme-toggle {
+	background: var(--bg-surface);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	padding: 0.35rem 0.85rem;
+	border-radius: 2rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+	border-color: var(--accent);
 }
 </style>

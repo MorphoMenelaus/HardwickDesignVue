@@ -5,7 +5,7 @@ import Copyright from '@/components/Copyright.vue';
 import Contact from '@/components/Contact.vue';
 import CarouselHeadlines from '@/components/CarouselHeadlines.vue';
 import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
-import ProfSkills from '@/components/ProfSkills.vue';
+// import ProfSkills from '@/components/ProfSkills.vue';
 // const copyright = inject('copyright');
 </script>
 <template>
@@ -27,7 +27,7 @@ import ProfSkills from '@/components/ProfSkills.vue';
 					</h4>
 				</div>
 				<ProfessionalProfile :bioPic="true" :quote="true" />
-				<ProfSkills />
+				<!-- <ProfSkills /> -->
 			</div>
 		</div>
 		<PrivacyDisclaimer />
@@ -49,7 +49,7 @@ import ProfSkills from '@/components/ProfSkills.vue';
 
 .two-panel-item {
 	padding: 1em;
-	background-color: #e5f0fb;
+	background-color: var(--pdf-viewer-bg);
 	border: 1px solid rgba(0, 0, 0, 0.3);
 	border-radius: 0.8em;
 	height: 100%;

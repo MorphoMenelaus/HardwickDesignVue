@@ -98,7 +98,7 @@ p {
 	width: 95%;
 	margin: 1em auto 2em;
 	padding: 1em;
-	background: rgb(255 255 255 / 20%);
+	background: var(--pdf-viewer-bg);
 	border: 1px rgb(0 0 0 / 45%) solid;
 	border-radius: 14px;
 }

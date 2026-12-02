@@ -39,20 +39,82 @@
 	--color-text: var(--vt-c-text-light-1);
 
 	--section-gap: 160px;
+	--header-bg: #c1eaff;
+	--header-bg-blend: multiply;
+	--view-bg: linear-gradient(rgb(222 224 237), rgb(222 230 237) 50%);
+	--nav-bg: linear-gradient(rgb(212, 232, 230), rgb(114, 168, 190) 90%);
+	--pdf-sidebar-bg: #e0e8f0;
+	--pdf-viewer-bg: rgb(168 203 212);
+	--profile-bg: linear-gradient(90deg, transparent 0, rgb(148 189 209 / 50%) 10%, rgb(148 189 209 / 50%) 90%, transparent 100%);
+
+	--bg-page: #ffffff;
+	--bg-surface: #ffffff;
+	--bg-subtle: #f4f8fc;
+	--bg-tint: #e8f1fa;
+	--bg-hero-gradient: radial-gradient(circle at top right, #d2e7f9 0%, #f4f8fc 55%, #ffffff 100%);
+	--bg-e-bridge: #0f172a;
+	--text-primary: #0f172a;
+	--text-secondary: #334155;
+	--text-muted: #64748b;
+	--text-bridge: #f8fafc;
+	--border-color: #cbd5e1;
+	--border-subtle: #e2e8f0;
+	--accent: #2563eb;
+	--accent-hover: #1d4ed8;
+	--accent-soft: #eff6ff;
+	--accent-soft-text: #1e40af;
+	--input-bg: #ffffff;
+	--shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+	color: var(--text-secondary);
+	line-height: 1.6;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease;
 }
 
-@media (prefers-color-scheme: dark) {
+:root[data-theme='dark'] {
+	--color-background: var(--vt-c-black);
+	--color-background-soft: var(--vt-c-black-soft);
+	--color-background-mute: var(--vt-c-black-mute);
+	--color-background-blue: var(--vt-c-black-blue);
+
+	--color-border: var(--vt-c-divider-dark-2);
+	--color-border-hover: var(--vt-c-divider-dark-1);
+
+	--color-heading: var(--vt-c-text-dark-1);
+	--color-text: var(--vt-c-text-dark-2);
+
+	--header-bg: #1d1933;
+	--header-bg-blend: color-burn;
+	--view-bg: linear-gradient(rgb(2 6 24), rgb(10 15 41) 50%);
+	--nav-bg: linear-gradient(rgb(39 69 114), rgb(15 39 87) 90%);
+	--pdf-sidebar-bg: #293556;
+	--pdf-viewer-bg: rgb(57 60 78);
+	--profile-bg: linear-gradient(90deg, transparent 0, rgb(148 189 209 / 15%) 10%, rgb(148 189 209 / 15%) 90%, transparent 100%);
+
+	--bg-page: #0b1120;
+	--bg-surface: #111827;
+	--bg-subtle: #0f172a;
+	--bg-tint: #1e293b;
+	--bg-hero-gradient: radial-gradient(circle at top right, #172554 0%, #0f172a 55%, #0b1120 100%);
+	--bg-e-bridge: #dae1f1;
+	--text-primary: #f8fafc;
+	--text-secondary: #cbd5e1;
+	--text-bridge: #0f172a;
+	--text-muted: #94a3b8;
+	--border-color: #334155;
+	--border-subtle: #1e293b;
+	--accent: #3b82f6;
+	--accent-hover: #60a5fa;
+	--accent-soft: rgba(59, 130, 246, 0.15);
+	--accent-soft-text: #93c5fd;
+	--input-bg: #0f172a;
+	--shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
 	:root {
-		--color-background: var(--vt-c-black);
-		--color-background-soft: var(--vt-c-black-soft);
-		--color-background-mute: var(--vt-c-black-mute);
-		--color-background-blue: var(--vt-c-black-blue);
-
-		--color-border: var(--vt-c-divider-dark-2);
-		--color-border-hover: var(--vt-c-divider-dark-1);
-
-		--color-heading: var(--vt-c-text-dark-1);
-		--color-text: var(--vt-c-text-dark-2);
+		scroll-behavior: smooth;
 	}
 }
 
@@ -68,7 +130,7 @@ body {
 	margin: 0;
 	padding: 0;
 	min-height: 100vh;
-	color: var(--vt-c-text-light-1);
+	color: var(--text-primary);
 	background: var(--color-background-blue);
 	transition:
 		color 0.5s,
@@ -154,6 +216,10 @@ h4 {
 p {
 	font-size: 1em;
 	line-height: 1.2em;
+}
+
+strong {
+	font-weight: bold;
 }
 
 .page-header {

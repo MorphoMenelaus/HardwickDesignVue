@@ -1,0 +1,124 @@
+<template>
+	<section id="work" class="work-section">
+		<div class="section-container">
+			<div class="section-header">
+				<h2>How Story Meets Custom Engineering</h2>
+				<p class="lead">
+					Whether you need a high-converting marketing site or a complex web application, every project is built from the ground up for
+					clarity, speed, and maintainability.
+				</p>
+			</div>
+
+			<div class="three-col-grid">
+				<article class="work-card">
+					<span class="work-type">Interactive Web Applications</span>
+					<h3>Multi-Role SaaS &amp; Application Suites</h3>
+					<p>
+						Architected and built full suites of single-page applications (Admin, Player, Cashier, and Reporting dashboards) with dynamic
+						role-based permissions and clean data visualization.
+					</p>
+					<ul class="tech-tags">
+						<li>Vue 3</li>
+						<li>REST APIs</li>
+						<li>Role-Based UI</li>
+					</ul>
+				</article>
+
+				<article class="work-card">
+					<span class="work-type">High-Conversion Marketing Sites</span>
+					<h3>Custom Brand &amp; Product Platforms</h3>
+					<p>
+						Designed responsive, accessible web platforms supporting over a hundred custom client sites—combining modern SEO schema, fast
+						load times, and tailored visual branding.
+					</p>
+					<ul class="tech-tags">
+						<li>Responsive UI</li>
+						<li>Technical SEO</li>
+						<li>ADA Accessibility</li>
+					</ul>
+				</article>
+
+				<article class="work-card">
+					<span class="work-type">Visual &amp; Technical Communication</span>
+					<h3>Design Systems &amp; Product Collateral</h3>
+					<p>
+						Over a decade of graphic design and technical layout experience—ensuring your typography, brand assets, and user flows work
+						together seamlessly across web and print.
+					</p>
+					<ul class="tech-tags">
+						<li>UI/UX Design</li>
+						<li>Brand Identity</li>
+						<li>Design Systems</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+</template>
+
+<style scoped>
+.work-section {
+	padding: 5rem 0;
+	background: var(--bg-subtle);
+	border-top: 1px solid var(--border-subtle);
+	border-bottom: 1px solid var(--border-subtle);
+	box-shadow: 0px 0.25rem 0.25rem rgb(128 128 128 / 10%);
+}
+
+.three-col-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+	gap: 1.75rem;
+}
+
+.work-card {
+	background: var(--bg-surface);
+	border: 1px solid var(--border-subtle);
+	border-radius: 0.75rem;
+	padding: 1.75rem;
+	display: flex;
+	flex-direction: column;
+	box-shadow: var(--shadow-card);
+}
+
+.work-type {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--accent);
+	margin-bottom: 0.5rem;
+}
+
+.work-card h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin: 0 0 0.75rem;
+}
+
+.work-card p {
+	font-size: 0.95rem;
+	color: var(--text-secondary);
+	margin: 0 0 1.5rem;
+	flex-grow: 1;
+}
+
+.tech-tags {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.tech-tags li {
+	font-size: 0.8rem;
+	font-weight: 600;
+	background: var(--bg-tint);
+	color: var(--text-primary);
+	padding: 0.25rem 0.65rem;
+	border-radius: 0.375rem;
+}
+</style>

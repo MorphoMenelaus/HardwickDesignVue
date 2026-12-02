@@ -1,12 +1,12 @@
 <script setup>
-import { onMounted, ref, provide, inject } from 'vue';
+import { onBeforeMount, onMounted, ref, provide, inject } from 'vue';
 import { RouterLink, RouterView } from 'vue-router';
 import SlideViewer from '@/components/SlideViewer.vue';
 import MainHeader from '@/components/MainHeader.vue';
 import MainNavbar from '@/components/MainNavbar.vue';
 import MainFooter from '@/components/MainFooter.vue';
 
-// const baseUrl = inject('baseUrl');
+const theme = ref('light');
 const showHideLoader = ref(false);
 const isMobile = ref(window.innerWidth < 1024);
 const windowWidth = ref(window.innerWidth);
@@ -16,6 +16,22 @@ const isMobileLandscape = ref(
 	screen.orientation.type.includes('landscape') && window.innerHeight < 600 && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent),
 );
 
+const setThemePreference = (str) => {
+	let newTheme = str;
+	localStorage.setItem('theme', newTheme);
+	theme.value = newTheme;
+	document.documentElement.setAttribute('data-theme', newTheme);
+};
+
+const getThemePreference = () => {
+	let savedTheme = localStorage.getItem('theme');
+	const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+	// If the user has never saved an override, set default to prefers-color-scheme
+	const themeToApply = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+	theme.value = themeToApply;
+	document.documentElement.setAttribute('data-theme', themeToApply);
+};
+
 const checkOrientation = () => {
 	isMobileLandscape.value =
 		screen.orientation.type.includes('landscape') && window.innerHeight < 600 && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -24,10 +40,15 @@ const checkOrientation = () => {
 provide('showHideLoader', (bool) => (showHideLoader.value = bool));
 provide('slideArray', (slides) => (slideArray.value = slides));
 provide('slideIndex', (index) => (slideIndex.value = index));
+provide('themeChanged', (str) => setThemePreference(str));
 window.addEventListener('resize', () => {
 	isMobile.value = window.innerWidth < 1024;
 	windowWidth.value = window.innerWidth;
 	checkOrientation();
+});
+
+onBeforeMount(() => {
+	getThemePreference();
 });
 </script>
 
@@ -48,11 +69,11 @@ window.addEventListener('resize', () => {
 		/>
 	</Transition>
 
-	<MainHeader v-if="!isMobile" />
+	<MainHeader v-if="!isMobile" :theme="theme" />
 
 	<MainNavbar :isMobile="isMobile" :isMobileLandscape="isMobileLandscape" />
 
-	<RouterView id="view" :windowWidth="windowWidth" :isMobile="isMobile" :class="isMobile ? 'mobile' : ''" />
+	<RouterView id="view" :windowWidth="windowWidth" :isMobile="isMobile" :class="isMobile ? 'mobile' : ''" :theme="theme" />
 
 	<MainFooter :isMobile="isMobile" />
 </template>
