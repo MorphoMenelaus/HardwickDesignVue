@@ -275,7 +275,6 @@ onBeforeUnmount(() => {
 
 .form-group label {
 	display: block;
-	font-size: 0.95rem;
 	font-weight: 600;
 	color: var(--text-primary);
 	margin-bottom: 0.45rem;

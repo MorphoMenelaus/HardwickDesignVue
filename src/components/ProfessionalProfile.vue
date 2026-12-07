@@ -81,9 +81,9 @@ h2 {
 	margin-bottom: 0.8rem;
 }
 
-h4 {
+/* h4 {
 	margin-bottom: 0.8rem;
-}
+} */
 
 p {
 	text-indent: 1.5em;

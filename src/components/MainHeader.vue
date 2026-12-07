@@ -31,6 +31,7 @@ const toggleTheme = () => {
 					class="theme-toggle"
 					:aria-label="`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`"
 					@click="toggleTheme"
+					:title="`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`"
 				>
 					<span v-if="theme === 'light'">🌙 Dark Mode</span>
 					<span v-else>☀️ Light Mode</span>

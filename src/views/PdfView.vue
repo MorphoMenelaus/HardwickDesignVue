@@ -117,12 +117,12 @@ onBeforeUnmount(() => {
 	<main>
 		<div id="page-layout">
 			<h2 class="page-header amaranth">Periodical Catalogs & Tech Sheets</h2>
-			<p>
+			<h4 class="summary">
 				High-quality technical catalogs and brochures do more than showcase your products—they build industry authority. By aligning with
 				industry standards, your marketing materials will deliver the precise, high-level data that engineers and experts demand. Hardwick
-				Design translates complex specs into clear, detailed layouts that captivate tech and manufacturing clients. Because when you are
-				marketing to technically minded buyers, no detail is too small.
-			</p>
+				Design translates complex specs into clear, detailed layouts that captivate tech and manufacturing clients.
+			</h4>
+			<h4 class="summary">When you are marketing to technically minded buyers, no detail is too small.</h4>
 		</div>
 		<div id="pdf-viewer-main">
 			<div id="show-all">
@@ -328,9 +328,10 @@ p {
 #pdf-viewer-main {
 	margin: 1em;
 	padding: 1em;
-	background-color: var(--pdf-viewer-bg);
-	border: 1px rgb(0 0 0 / 45%) solid;
+	/* background-color: var(--pdf-viewer-bg); */
+	border: 1px var(--border-color) solid;
 	border-radius: 1em;
+	background: var(--bg-surface);
 }
 
 canvas {

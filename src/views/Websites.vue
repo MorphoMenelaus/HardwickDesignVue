@@ -1,9 +1,7 @@
 <script setup>
 import Copyright from '@/components/Copyright.vue';
-defineProps({
-	isMobile: Boolean,
-});
 </script>
+
 <template>
 	<main>
 		<div id="page-layout">
@@ -11,62 +9,80 @@ defineProps({
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">We can build your custom website together!</h2>
+				<h2 class="panel-header amaranth top-header">Custom Web Architecture Built for Speed and Clarity</h2>
 				<div class="panel-inner">
-					<p>
-						With years of custom responsive web design experience and an emphasis on semantic markup and WCAG standards for accessibility,
-						most any website / e-commerce need can be met.
-						<RouterLink to="/about#contact" title="Get a quote">Get&nbsp;a&nbsp;quote</RouterLink> for your next project, today.
-					</p>
-					<p>
-						This website was created using modern web standards and technologies that perform high on SEO and render fast, responsive and
-						efficient user interfaces.
-					</p>
-					<p>
-						Here are some examples of Hardwick Design's responsive web development. These are shrunk down to fit the display box and are
-						meant as a functional representation. Please view full website to get a real sense of the site and it's responsiveness.
-					</p>
+					<h4 class="summary">
+						A great story falls flat if your website is slow, confusing, or inaccessible. I build fast, custom websites from the ground up
+						using clean, semantic code and WCAG accessibility standards—giving your customers a seamless experience on any device while
+						providing search engines the structure they reward.
+					</h4>
+					<picture>
+						<source srcset="/img/BannerWebDevAd.webp" type="image/webp" />
+						<source srcset="/img/BannerWebDevAd.jpg" type="image/jpeg" />
+						<img
+							src="/img/BannerWebDevAd.jpg"
+							class="website-image"
+							alt="Custom Fully Resposive Web Development for all devices and browsers"
+							title="Custom Fully Resposive Web Development for all devices and browsers"
+						/>
+					</picture>
 				</div>
 			</div>
 			<div class="two-panel-item">
-				<picture>
-					<source srcset="/img/BannerWebDevAd.webp" type="image/webp" />
-					<source srcset="/img/BannerWebDevAd.jpg" type="image/jpeg" />
-					<img
-						src="/img/BannerWebDevAd.jpg"
-						class="website-image"
-						alt="Custom Fully Resposive Web Development for all devices and browsers"
-						title="Custom Fully Resposive Web Development for all devices and browsers"
-					/>
-				</picture>
+				<h2 class="panel-header amaranth top-header">Headless WordPress + Vue 3 & React Architecture</h2>
+				<div class="panel-inner">
+					<h4 class="summary">
+						You shouldn't have to throw away years of content—or retrain your team on a new dashboard—just to get a fast, modern website.
+						Using this photography archive as a live production testbed, I decoupled the WordPress CMS from the front end, pairing a
+						familiar content editor with a custom Vue 3 and React interface built for speed.
+					</h4>
+					<picture>
+						<source srcset="/img/misc_home.webp" type="image/webp" />
+						<source srcset="/img/misc_home.jpg" type="image/jpeg" />
+						<img src="/img/misc_home.jpg" class="website-image" alt="CSH Photography Website" />
+					</picture>
+				</div>
 			</div>
 		</div>
+
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth">
-					<a href="https://gary.hardwick.design/" rel="noreferrer" title="Gary's Plastic Place" target="_blank">Gary's Plastic Place</a>
-				</h2>
-				<p>
-					This client wanted to showcase their tradeshow, POP, and food service display cases while also showing the sheet plastic stock.
-				</p>
-				<p>Using modern JSON-LD and other technologies, this website has a very high SEO score.</p>
-				<picture>
-					<source srcset="/img/gpp_home.webp" type="image/webp" />
-					<source srcset="/img/gpp_home.jpg" type="image/jpeg" />
-					<img src="/img/gpp_home.jpg" class="website-image" alt="Gary's Plastic Place Website" />
-				</picture>
+				<h2 class="panel-header amaranth top-header">Interactive Vue 3 Application Architecture</h2>
+				<div class="panel-inner">
+					<h4 class="summary">
+						Built to demonstrate how complex data and relational databases translate into a clean, responsive user experience. This
+						single-page application pairs modular Vue 3 components with accessible UI patterns—delivering instant page transitions without
+						bloated templates.
+					</h4>
+					<!-- <div v-if="selectedPost">
+						<h2 v-html="cleanHtmlAnchors(selectedPost.title.rendered)"></h2>
+						<div v-html="cleanHtmlAnchors(selectedPost.content.rendered)"></div>
+					</div> -->
+					<picture>
+						<source srcset="/img/cshardwick.com_chartjs.webp" type="image/webp" />
+						<source srcset="/img/cshardwick.com_chartjs.jpg" type="image/jpeg" />
+						<img src="/img/cshardwick.com_chartjs.jpg" class="website-image" alt="CSH Photography Website" />
+					</picture>
+				</div>
 			</div>
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth">
-					<a href="https://gary.hardwick.design/" rel="noreferrer" title="Gary's Plastic Place" target="_blank">Gary's Plastic Place</a>
-					&mdash; loyal client since 2010
-				</h2>
+				<h2 class="panel-header amaranth top-header">Gary's Plastic Place &mdash; loyal client since 2012</h2>
 				<div class="panel-inner">
-					<p>I also provided them with a google maps location page and a contact form for a call to action.</p>
-					<p>
-						This websites was skillfully crafted with semantic HTML, CSS, and JavaScript. With support for accessibility, this website
-						conforms to WCAG Level AA &dash; ADA compliance
-					</p>
+					<h4 class="summary">
+						Designed to showcase custom tradeshow, POP, and food service displays alongside raw sheet stock—structured with clean JSON-LD
+						schema so buyers can find specific products fast.
+					</h4>
+					<picture>
+						<source srcset="/img/gpp_home.webp" type="image/webp" />
+						<source srcset="/img/gpp_home.jpg" type="image/jpeg" />
+						<img src="/img/gpp_home.jpg" class="website-image" alt="Gary's Plastic Place Website" />
+					</picture>
+					<hr />
+					<h2 class="panel-header amaranth top-header">Websites That Generate Trust and Deliver Leads</h2>
+					<h4 class="summary">
+						Built for long-term reliability and easy customer action, pairing interactive location mapping and streamlined inquiry forms
+						with full WCAG Level AA accessibility.
+					</h4>
 					<picture>
 						<source srcset="/img/GPP.webp" type="image/webp" />
 						<source srcset="/img/GPP.jpg" type="image/jpeg" />
@@ -77,15 +93,15 @@ defineProps({
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth">
+				<h2 class="panel-header amaranth top-header">
 					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank">CSH Photography Blog</a>
 				</h2>
 				<div class="panel-inner">
-					<p>
+					<h4 class="summary">
 						This photography blog is a WordPress&dash;based website. When a client prefers a WordPress CMS, that can be accommodated. Using
 						customized themes or a theme of your choice, any need can be met.
-					</p>
-					<p>I also consult on WordPress setups and customizations.</p>
+					</h4>
+					<h4 class="summary">I also consult on WordPress setups and customizations.</h4>
 					<picture>
 						<source srcset="/img/CSSH.webp" type="image/webp" />
 						<source srcset="/img/CSSH.jpg" type="image/jpeg" />
@@ -94,18 +110,19 @@ defineProps({
 				</div>
 			</div>
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth">
+				<h2 class="panel-header amaranth top-header">
 					<a href="https://cshardwick.com/" rel="noreferrer" title="Chris Hardwick Frontend Developer" target="_blank"
 						>Chris Hardwick Vue 3 Demo Portfolio</a
 					>
 				</h2>
 				<div class="panel-inner">
-					<p>
+					<h4 class="summary"></h4>
+					<h4 class="summary">
 						Creative and experienced front-end and web application developer with over 10 years of experience building fluid, modern,
 						responsive user experiences. Blending a strong background in graphic design, intuitive user interface architecture, and
 						extensive experience in relational database optimization, I seamlessly integrate user connections to the data supporting modern
 						web applications.
-					</p>
+					</h4>
 					<picture>
 						<source srcset="/img/cshardwick_screenshot.webp" type="image/webp" />
 						<source srcset="/img/cshardwick_screenshot.jpg" type="image/jpeg" />
@@ -156,10 +173,11 @@ defineProps({
 
 .two-panel-item {
 	padding: 1em;
-	background-color: var(--pdf-viewer-bg);
-	border: 1px solid rgba(0, 0, 0, 0.3);
+	/* background-color: var(--pdf-viewer-bg); */
+	border: 1px solid var(--border-color);
 	border-radius: 0.8em;
 	height: 100%;
+	background: var(--bg-surface);
 }
 
 .panel-header {
@@ -173,6 +191,12 @@ defineProps({
 	margin-bottom: 1em;
 }
 
+.top-header {
+	font-size: 1.8em;
+	width: 90%;
+	margin: 1rem auto;
+}
+
 .website-image {
 	width: 100%;
 	border-radius: 12px;
@@ -180,23 +204,13 @@ defineProps({
 	margin: 1em auto;
 }
 
-h4 {
-	text-align: center;
-	margin-bottom: 1em;
-}
-
 p {
 	text-indent: 1.5em;
 	margin-bottom: 0.5em;
 }
 
-iframe {
-	margin-bottom: 1em;
-}
-
-#cshardwick-iframe iframe {
-	width: 100%;
-	height: 100vw;
+hr {
+	margin: 1rem 15% 2rem;
 }
 
 @media (max-width: 1023px) {
@@ -206,22 +220,13 @@ iframe {
 }
 
 @media (min-width: 1024px) {
-	.panel-header.top-header {
-		font-size: 2.5em;
+	.top-header {
+		font-size: 2.2em;
 	}
 
 	.two-panel-grid {
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1em;
-	}
-
-	#cshardwick-iframe {
-		width: 60%;
-		margin: auto;
-	}
-
-	#cshardwick-iframe iframe {
-		height: 50vw;
 	}
 }
 </style>

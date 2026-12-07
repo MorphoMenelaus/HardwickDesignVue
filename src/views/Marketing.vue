@@ -55,17 +55,16 @@ onBeforeUnmount(() => {
 <template>
 	<main>
 		<div id="page-layout">
-			<h2 class="page-header amaranth">Marketing &amp; Design for Tech Industries</h2>
-			<p>
-				Win over technical clients with marketing materials created specifically for precision-engineered products. I design technical
-				advertising assets, catalogs and brochures that meet rigid industry standards while delivering the advanced data your audience needs
-				to trust your brand. Hardwick Design partners with businesses across the tech and manufacturing sectors to turn complex product
-				specifications into powerful sales tools. I sweat the small stuff so you can reach new clients.
-			</p>
-			<p>
-				Check out my <RouterLink to="/pdfs" title="Online and Print Catalog PDFs">PDF gallery</RouterLink> for full, yearly or quarterly
-				catalog examples and other tech documentation.
-			</p>
+			<h2 class="page-header amaranth">Turn Complex Product Specs Into Clear Sales Tools</h2>
+			<h4 class="summary">
+				Technical buyers don’t buy what they can’t quickly understand. I design precision-engineered catalogs, spec sheets, and advertising
+				assets that translate dense product data into clear, persuasive visuals—helping your engineers and sales teams close deals faster
+				without sacrificing technical accuracy.
+			</h4>
+			<h4 class="summary">
+				Browse the gallery below or view the <RouterLink to="/pdfs" title="Online and Print Catalog PDFs">PDF gallery</RouterLink> to see
+				how complex specifications become easy-to-navigate sales tools.
+			</h4>
 		</div>
 		<div class="slideContainer" id="techMarketing">
 			<div v-if="imageArray.length > 0" class="cards">
@@ -106,9 +105,10 @@ p {
 	width: 95%;
 	margin: 1em auto 2em;
 	padding: 1em;
-	background: var(--pdf-viewer-bg);
-	border: 1px rgb(0 0 0 / 45%) solid;
+	/* background: var(--pdf-viewer-bg); */
+	border: 1px var(--border-color) solid;
 	border-radius: 14px;
+	background: var(--bg-surface);
 }
 
 .cards {
@@ -123,7 +123,7 @@ p {
 .card {
 	background-color: #e5f0fb;
 	box-sizing: border-box;
-	border: 1px solid rgba(0, 0, 0, 0.1);
+	border: 1px solid var(--border-color);
 	border-radius: 0.8em;
 	min-height: 180px;
 	padding: 0.5em;
