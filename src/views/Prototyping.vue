@@ -65,35 +65,19 @@ onBeforeUnmount(() => {
 		<div id="headline-container">
 			<CarouselProto />
 			<div id="description-container">
-				<h3 class="amaranth text-center">3D Modeling & Animation</h3>
-				<h4>3D prototyping and animated renderings for promotional videos, advertising and prototype displays</h4>
-				<p>
-					What started as a love for 3D modeling and animation, has led to years working designing models and prototypes for manufacturing
-					and mock-ups for marketing. Making vectors and 3D models for CNC manufacturing was not how I started this journey but I found that
-					there is a demand for that and I love it.
-				</p>
-				<p>
+				<h2 class="amaranth text-center">
+					<strong>3D Design:</strong> Animated renderings for promotional videos, advertising and prototyping
+				</h2>
+				<h4 class="summary">
+					What started as a love for 3D modeling and animation, has led to years of creating &mdash; designing models, prototypes, and
+					renderings for manufacturing and marketing. Making vectors and 3D models for CNC manufacturing was not how I started this journey
+					but I found that there is a demand for that and I love it.
+				</h4>
+				<h4 class="summary">
 					I have extensive experience creating drawings for technical manuals, instruction diagrams, and parts-breakout diagrams. Check out
 					my <RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing Design page</RouterLink> for
 					more examples.
-				</p>
-				<!-- <p>It's very satisfying to physically hold an object you just created in a computer.</p> -->
-				<!-- <div v-if="!isMobile">
-					<h4>My printer is capable of printing the following materials:</h4>
-					<div class="flex-list">
-						<ul>
-							<li>ABS</li>
-							<li>Polycarbonate</li>
-							<li>PETG</li>
-							<li>PLA</li>
-						</ul>
-						<ul>
-							<li>HIPS (High Impact Polystyrene)</li>
-							<li>PLA</li>
-							<li>TPU</li>
-						</ul>
-					</div>
-				</div> -->
+				</h4>
 			</div>
 		</div>
 		<div class="slideContainer" id="techMarketing">
@@ -122,16 +106,10 @@ onBeforeUnmount(() => {
 	color: #b3dbff;
 }
 
-h3,
+/* h3,
 h4 {
 	margin-bottom: 0.5em;
-}
-
-h4 {
-	font-size: 1.5em;
-	line-height: 1.25;
-	text-align: center;
-}
+} */
 
 p {
 	text-indent: 1.5em;
@@ -150,7 +128,7 @@ p {
 	margin: auto;
 	padding: 1em;
 	background-color: var(--pdf-viewer-bg);
-	border: 1px solid rgba(0, 0, 0, 0.1);
+	border: 1px solid var(--border-color);
 	border-radius: 0.8em;
 }
 
@@ -163,9 +141,10 @@ p {
 	width: 95%;
 	margin: 1em auto 2em;
 	padding: 1em;
-	background: var(--pdf-viewer-bg);
-	border: 1px rgb(0 0 0 / 45%) solid;
+	/* background: var(--pdf-viewer-bg); */
+	border: 1px var(--border-color) solid;
 	border-radius: 14px;
+	background: var(--bg-surface);
 }
 
 .cards {

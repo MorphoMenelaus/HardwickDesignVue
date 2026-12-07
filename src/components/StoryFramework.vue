@@ -23,7 +23,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 					<p class="controlling-idea"><strong>The Goal:</strong> Uncovering real solutions for your audience.</p>
 					<ul class="framework-list">
 						<li>
-							<strong>The Hero (Your Customer):</strong> We shift the spotlight off your company bio and onto the people you serve—and the
+							<strong>The Hero (Your Customer):</strong> We shift the spotlight off your company bio and onto the people you serve—the
 							specific segments you want to reach.
 						</li>
 						<li>
@@ -31,7 +31,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 							why solving it matters.
 						</li>
 						<li>
-							<strong>The Obstacle:</strong> We identify the bad alternatives or industry confusion standing in their way—and position your
+							<strong>The Obstacle:</strong> We identify the bad alternatives or industry confusion standing in their way and position your
 							business as the clear guide out.
 						</li>
 					</ul>
@@ -61,7 +61,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 			<div class="engineering-bridge">
 				<p>
 					Once your story is clear, I engineer the custom design, speed, and technical architecture required to deliver it—no bloated
-					templates getting in the way.
+					templates.
 				</p>
 			</div>
 		</div>

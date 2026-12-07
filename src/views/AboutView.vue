@@ -20,8 +20,8 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 				<div class="profile-container">
 					<div class="form-header">
 						<h2 class="amaranth text-center">Chris Hardwick</h2>
-						<h4 class="text-center">Designer &mdash; Developer</h4>
-						<h4>
+						<h4 class="summary text-center">Designer &mdash; Developer</h4>
+						<h4 class="summary">
 							More than 15 years experience delivering modern, clean production websites and graphic design assets with memorable branding.
 						</h4>
 					</div>
@@ -48,10 +48,11 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 
 .two-panel-item {
 	padding: 1em;
-	background-color: var(--pdf-viewer-bg);
-	border: 1px solid rgba(0, 0, 0, 0.3);
+	/* background-color: var(--pdf-viewer-bg); */
+	border: 1px solid var(--border-color);
 	border-radius: 0.8em;
 	height: 100%;
+	background: var(--bg-surface);
 }
 
 .profile-container {
@@ -72,10 +73,10 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 	font-weight: bold;
 }
 
-h4 {
+/* h4 {
 	font-size: 1.5em;
 	margin: 0.25em 1em 1em;
-}
+} */
 
 p {
 	text-indent: 1.5em;
