@@ -3,7 +3,7 @@
 		<div class="section-container hero-grid">
 			<div class="hero-content">
 				<p class="eyebrow">Custom Web Development &amp; Visual Design</p>
-				<h1 class="hero-title">Websites &amp; Web Apps Built Around a Story That Converts.</h1>
+				<h1 class="hero-title amaranth">Websites &amp; Web Apps Built Around a Story That Converts.</h1>
 				<p class="hero-subtitle">
 					I combine front-end engineering with strategic visual storytelling to build fast, bespoke digital experiences—without the bloat or
 					guesswork of cookie-cutter templates.
@@ -56,11 +56,16 @@
 }
 
 .hero-title {
-	font-size: clamp(2.25rem, 4vw, 3.35rem);
+	/* font-size: clamp(2.25rem, 4vw, 3.35rem); */
+	font-size: 2.25rem;
 	font-weight: 800;
 	line-height: 1.15;
 	margin: 0 0 1.25rem;
 	color: var(--text-primary);
+
+	@media (min-width: 1024px) {
+		font-size: 3rem;
+	}
 }
 
 .hero-subtitle {

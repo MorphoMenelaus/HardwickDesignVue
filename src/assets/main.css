@@ -10,11 +10,7 @@
 	z-index: 1;
 }
 
-#page-layout {
-	width: 95%;
-	margin: auto;
-}
-
+#page-layout,
 .section-container {
 	max-width: 78rem;
 	margin: 0 auto;
@@ -296,35 +292,5 @@ h4.summary {
 @media (max-width: 1023px) {
 	#view {
 		margin-top: 4em;
-	}
-}
-
-@media (min-width: 768px) {
-	#page-layout {
-		width: 90%;
-	}
-}
-
-@media (min-width: 992px) {
-	#page-layout {
-		width: 85%;
-	}
-}
-
-@media (min-width: 1024px) {
-	#page-layout {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1200px) {
-	#page-layout {
-		width: 75%;
-	}
-}
-
-@media (min-width: 1920px) {
-	#page-layout {
-		width: 70%;
 	}
 }

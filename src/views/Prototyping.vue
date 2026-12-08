@@ -65,13 +65,13 @@ onBeforeUnmount(() => {
 		<div id="headline-container">
 			<CarouselProto />
 			<div id="description-container">
-				<h2 class="amaranth text-center">
+				<h2 class="amaranth text-center top-header">
 					<strong>3D Design:</strong> Animated renderings for promotional videos, advertising and prototyping
 				</h2>
 				<h4 class="summary">
 					What started as a love for 3D modeling and animation, has led to years of creating &mdash; designing models, prototypes, and
-					renderings for manufacturing and marketing. Making vectors and 3D models for CNC manufacturing was not how I started this journey
-					but I found that there is a demand for that and I love it.
+					renderings for manufacturing and marketing. Laying out vector drawings and designing 3D models for promotional media and CNC
+					manufacturing was not how I started this journey but I realized there is a demand for this technology I am passionate about.
 				</h4>
 				<h4 class="summary">
 					I have extensive experience creating drawings for technical manuals, instruction diagrams, and parts-breakout diagrams. Check out
@@ -127,7 +127,8 @@ p {
 	width: 95%;
 	margin: auto;
 	padding: 1em;
-	background-color: var(--pdf-viewer-bg);
+	/* background-color: var(--pdf-viewer-bg); */
+	background: var(--bg-hero-gradient);
 	border: 1px solid var(--border-color);
 	border-radius: 0.8em;
 }
@@ -145,6 +146,12 @@ p {
 	border: 1px var(--border-color) solid;
 	border-radius: 14px;
 	background: var(--bg-surface);
+}
+
+.top-header {
+	font-size: 1.8em;
+	width: 90%;
+	margin: 1rem auto;
 }
 
 .cards {
@@ -208,6 +215,10 @@ p {
 @media (min-width: 1024px) {
 	#headline-container {
 		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.top-header {
+		font-size: 2.2em;
 	}
 
 	.cards {
