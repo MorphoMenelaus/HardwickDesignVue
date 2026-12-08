@@ -1,5 +1,6 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeMount } from 'vue';
+import { useWindowEvent } from '@/composables/useCommonEvents.js';
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel';
 import 'vue3-carousel/carousel.css';
 import slides from '@/dependencies/slidesProto.json';
@@ -39,11 +40,10 @@ const keyHandler = (event) => {
 
 onMounted(() => {
 	shuffledSlides.value = shuffleArray(slides);
-	window.addEventListener('keydown', keyHandler);
 });
 
-onBeforeUnmount(() => {
-	window.removeEventListener('keydown', keyHandler);
+onBeforeMount(() => {
+	useWindowEvent('keydown', keyHandler);
 });
 </script>
 

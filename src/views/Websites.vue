@@ -9,7 +9,7 @@ import Copyright from '@/components/Copyright.vue';
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">Custom Web Architecture Built for Speed and Clarity</h2>
+				<h2 class="panel-header amaranth">Custom Web Architecture Built for Speed and Clarity</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
 						A great story falls flat if your website is slow, confusing, or inaccessible. I build fast, custom websites from the ground up
@@ -29,7 +29,7 @@ import Copyright from '@/components/Copyright.vue';
 				</div>
 			</div>
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">Headless WordPress + Vue 3 & React Architecture</h2>
+				<h2 class="panel-header amaranth">Headless WordPress + Vue 3 & React Architecture</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
 						You shouldn't have to throw away years of content or retrain your team on a new dashboard just to get a fast, modern website.
@@ -47,7 +47,7 @@ import Copyright from '@/components/Copyright.vue';
 
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">Interactive Vue 3 Application Architecture</h2>
+				<h2 class="panel-header amaranth">Interactive Vue 3 Application Architecture</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
 						Built to demonstrate how complex data and relational databases translate into a clean, responsive user experience. This
@@ -66,7 +66,7 @@ import Copyright from '@/components/Copyright.vue';
 				</div>
 			</div>
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">Gary's Plastic Place &mdash; loyal client since 2012</h2>
+				<h2 class="panel-header amaranth">Gary's Plastic Place &mdash; loyal client since 2012</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
 						Designed to showcase custom tradeshow, POP, and food service displays alongside raw sheet stock and structured with clean
@@ -78,7 +78,7 @@ import Copyright from '@/components/Copyright.vue';
 						<img src="/img/gpp_home.jpg" class="website-image" alt="Gary's Plastic Place Website" />
 					</picture>
 					<hr />
-					<h2 class="panel-header amaranth top-header">Websites That Generate Trust and Deliver Leads</h2>
+					<h2 class="panel-header amaranth">Websites That Generate Trust and Deliver Leads</h2>
 					<h4 class="summary">
 						Built for long-term reliability and easy customer action, pairing interactive location mapping and streamlined inquiry forms
 						with full WCAG Level AA accessibility.
@@ -93,7 +93,7 @@ import Copyright from '@/components/Copyright.vue';
 		</div>
 		<div class="two-panel-grid">
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">
+				<h2 class="panel-header amaranth">
 					<a href="https://blog.chrisshardwick.com/" rel="noreferrer" title="CSH Photography" target="_blank">CSH Photography Blog</a>
 				</h2>
 				<div class="panel-inner">
@@ -110,7 +110,7 @@ import Copyright from '@/components/Copyright.vue';
 				</div>
 			</div>
 			<div class="two-panel-item">
-				<h2 class="panel-header amaranth top-header">
+				<h2 class="panel-header amaranth">
 					Chris Hardwick
 					<a href="https://cshardwick.com/" rel="noreferrer" title="Chris Hardwick Frontend Developer" target="_blank"
 						>Vue 3 Demo Portfolio</a
@@ -165,23 +165,6 @@ import Copyright from '@/components/Copyright.vue';
 	background: var(--bg-surface);
 }
 
-.panel-header {
-	font-size: 2.5em;
-	text-align: center;
-}
-
-.panel-header {
-	font-size: 1.6em;
-	font-weight: bold;
-	margin-bottom: 1em;
-}
-
-.top-header {
-	font-size: 1.8em;
-	width: 90%;
-	margin: 1rem auto;
-}
-
 .website-image {
 	width: 100%;
 	border-radius: 12px;
@@ -205,10 +188,6 @@ hr {
 }
 
 @media (min-width: 1024px) {
-	.top-header {
-		font-size: 2.2em;
-	}
-
 	.two-panel-grid {
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1em;

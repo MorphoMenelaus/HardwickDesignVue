@@ -1,5 +1,6 @@
 <script setup>
-import { ref, inject, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, inject, watch, onMounted, onBeforeMount } from 'vue';
+import { useWindowEvent } from '@/composables/useCommonEvents.js';
 
 const props = defineProps({
 	isMobile: Boolean,
@@ -25,7 +26,7 @@ const prevSlide = () => {
 		slideIndex(props.slideArray.length - 1);
 	}
 };
-const keyDown = (event) => {
+const handleKeyDown = (event) => {
 	switch (event.key) {
 		case 'ArrowRight':
 			showHideLoader.value = true;
@@ -55,12 +56,11 @@ watch(
 
 onMounted(() => {
 	imageData.value = props.slideArray[props.slideIndex];
-	window.addEventListener('keydown', keyDown);
 	showHideLoader.value = true;
 });
 
-onBeforeUnmount(() => {
-	window.removeEventListener('keydown', keyDown);
+onBeforeMount(() => {
+	useWindowEvent('keydown', handleKeyDown);
 });
 </script>
 
@@ -141,13 +141,13 @@ onBeforeUnmount(() => {
 
 .close {
 	position: absolute;
-	top: -1.8em;
-	right: -1.3em;
-	padding: 0.5em 0.6em;
+	top: -1.25rem;
+	right: -1.25rem;
+	padding: 0.6rem;
 	text-transform: uppercase;
-	font-size: 1.2em;
+	font-size: 1.2rem;
 	font-weight: 700;
-	line-height: 1em;
+	line-height: 1rem;
 	background-color: #0088cc;
 	color: #fff;
 }

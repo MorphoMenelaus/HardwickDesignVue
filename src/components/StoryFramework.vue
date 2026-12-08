@@ -74,12 +74,6 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 	position: relative;
 }
 
-.lead {
-	font-size: 1.125rem;
-	color: var(--text-secondary);
-	margin: 0;
-}
-
 .two-col-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));

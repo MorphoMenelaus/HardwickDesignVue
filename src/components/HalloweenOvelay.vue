@@ -93,17 +93,17 @@ h1.halloween {
 	border: 1px #777 solid;
 }
 
-span.close {
-	position: relative;
-	top: -2.5em;
-	right: -2.5em;
-	font-size: 24px;
-	padding: 0.35em 0.5em 0;
-	background-color: rgb(29 58 73 / 80%);
-	display: flex;
-	align-self: center;
-	border-radius: 12px;
+.close {
+	position: absolute;
+	top: -1.25rem;
+	right: -1.25rem;
+	padding: 0.6rem;
+	text-transform: uppercase;
+	font-size: 1.2rem;
 	font-weight: 700;
+	line-height: 1rem;
+	background-color: #0088cc;
+	color: #fff;
 }
 
 .nosi {

@@ -54,12 +54,13 @@ const setClassName = () => {
 	align-items: center;
 	justify-content: center;
 	z-index: 500;
-	border-radius: 0.5em;
+	border-radius: 0.5rem;
+	padding: 1.5rem;
 }
 
 #notify-box {
-	padding: 1em 5em;
-	margin: 4em auto;
+	padding: 1rem 2rem;
+	margin: 4rem auto;
 	width: fit-content;
 	height: fit-content;
 	background-color: #000;
@@ -68,7 +69,8 @@ const setClassName = () => {
 }
 
 h2 {
-	font-size: 1.5em;
+	font-size: 1.25rem;
+	margin-bottom: 2rem;
 }
 
 .mobile #notify-box {
@@ -87,8 +89,8 @@ h2 {
 
 @media (min-width: 1024px) {
 	h2 {
-		font-size: 2.5em;
-		/* line-height: 3em; */
+		font-size: 2rem;
+		/* line-height: 3 */
 	}
 }
 </style>

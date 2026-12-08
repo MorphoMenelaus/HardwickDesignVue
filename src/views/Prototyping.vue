@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 		<div id="headline-container">
 			<CarouselProto />
 			<div id="description-container">
-				<h2 class="amaranth text-center top-header">
+				<h2 class="amaranth text-center panel-header">
 					<strong>3D Design:</strong> Animated renderings for promotional videos, advertising and prototyping
 				</h2>
 				<h4 class="summary">
@@ -148,12 +148,6 @@ p {
 	background: var(--bg-surface);
 }
 
-.top-header {
-	font-size: 1.8em;
-	width: 90%;
-	margin: 1rem auto;
-}
-
 .cards {
 	display: grid;
 	width: 100%;
@@ -215,10 +209,6 @@ p {
 @media (min-width: 1024px) {
 	#headline-container {
 		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.top-header {
-		font-size: 2.2em;
 	}
 
 	.cards {

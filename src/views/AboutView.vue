@@ -67,21 +67,6 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 	}
 }
 
-.panel-header {
-	font-size: 2.8em;
-	text-align: center;
-}
-
-.panel-header {
-	font-size: 1.6em;
-	font-weight: bold;
-}
-
-/* h4 {
-	font-size: 1.5em;
-	margin: 0.25em 1em 1em;
-} */
-
 p {
 	text-indent: 1.5em;
 	margin-bottom: 1em;
