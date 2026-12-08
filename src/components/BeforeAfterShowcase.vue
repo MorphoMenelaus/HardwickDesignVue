@@ -4,8 +4,8 @@ import { ref } from 'vue';
 const activeTab = ref('after');
 const examples = {
 	before: {
-		badge: 'Typical AI / Template Site',
-		headline: 'Welcome to Apex Logistics. We offer innovative supply chain solutions.',
+		badge: 'Typical or AI Generated Site',
+		headline: 'Welcome to Widget Logistics. We offer innovative supply chain solutions.',
 		subtext:
 			'With over 20 years of industry experience, our dedicated team provides reliable freight management and customized software for businesses nationwide.',
 		critique:
@@ -15,7 +15,7 @@ const examples = {
 		badge: 'Story-Driven Custom Site',
 		headline: 'Stop Losing Margin to Delayed Shipments.',
 		subtext:
-			'Get real-time freight visibility and automated routing built around your warehouse workflow—so your team spends less time chasing tracking numbers and more time scaling.',
+			'Get real-time freight visibility and automated routing built around your warehouse workflow — so your team spends less time chasing tracking numbers and more time scaling.',
 		critique:
 			'Why it converts: Names the customer’s exact problem immediately, sets clear business stakes, and positions your service as the direct solution.',
 	},
@@ -27,7 +27,7 @@ const examples = {
 		<div class="comparison-header">
 			<div>
 				<h3>See the Difference in Practice</h3>
-				<p>Toggle between a generic template headline and a story-driven approach:</p>
+				<p>Toggle between a typical or AI generated headline and a story-driven approach:</p>
 			</div>
 			<div class="toggle-group" role="tablist" aria-label="Copy comparison">
 				<button
@@ -37,7 +37,7 @@ const examples = {
 					:class="['toggle-btn', { active: activeTab === 'before' }]"
 					@click="activeTab = 'before'"
 				>
-					Before (Template)
+					Before (Typical)
 				</button>
 				<button
 					type="button"

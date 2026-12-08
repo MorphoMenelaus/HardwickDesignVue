@@ -1,5 +1,6 @@
 <script setup>
-import { ref, watch, onBeforeUnmount } from 'vue';
+import { ref, watch, onBeforeMount, onBeforeUnmount } from 'vue';
+import { useWindowEvent } from '@/composables/useCommonEvents.js';
 import { onBeforeRouteUpdate } from 'vue-router';
 import VuePdfEmbed from 'vue-pdf-embed';
 import { sendAnalyticsEvent } from '@/dependencies/csh-libs.js';
@@ -107,10 +108,7 @@ watch([fitHeight, () => props.isMobile], ([newfitHeight, newIsMobile], [oldfitHe
 	}
 });
 
-window.addEventListener('resize', handleResize);
-onBeforeUnmount(() => {
-	window.removeEventListener('resize', handleResize);
-});
+useWindowEvent('resize', handleResize);
 </script>
 
 <template>

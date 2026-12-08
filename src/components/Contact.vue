@@ -13,6 +13,7 @@ const notifyObject = ref({
 });
 const disabled = ref(false);
 const token = ref('');
+const recaptchaBlocked = ref(false);
 
 const suggestedMessages = [
 	{
@@ -100,33 +101,54 @@ const sendEmail = async () => {
 	}
 };
 
-const handleSubmit = async () => {
-	try {
-		// Ensure the reCAPTCHA API has finished loading globally
-		if (!window.grecaptcha || !window.grecaptcha.enterprise) {
-			console.error('reCAPTCHA script has not loaded yet.');
-			return;
+const getRecaptchaToken = () => {
+	return new Promise((resolve, reject) => {
+		if (recaptchaBlocked.value || !window.grecaptcha?.enterprise) {
+			return reject(new Error('reCAPTCHA blocked or unavailable'));
 		}
 
-		// Wrap execution in grecaptcha.enterprise.ready to guarantee the library is initialized
+		// Timeout prevents .ready() from hanging forever if gstatic.com is blocked
+		const timeoutId = setTimeout(() => {
+			reject(new Error('reCAPTCHA timed out'));
+		}, 3500);
+
 		window.grecaptcha.enterprise.ready(async () => {
 			try {
-				// Execute reCAPTCHA
-				token.value = await window.grecaptcha.enterprise.execute(reCaptchaSiteKey, {
+				const result = await window.grecaptcha.enterprise.execute(reCaptchaSiteKey, {
 					action: 'sendEmail',
 				});
-
-				await sendEmail();
-			} catch (error) {
-				console.error('reCAPTCHA execution failed:', error);
-				notifyObject.value.message = 'Error verifying reCAPTCHA. Please try again later.';
-				notifyObject.value.success = false;
+				clearTimeout(timeoutId);
+				resolve(result);
+			} catch (err) {
+				clearTimeout(timeoutId);
+				reject(err);
 			}
 		});
+	});
+};
+
+const handleSubmit = async () => {
+	try {
+		token.value = await getRecaptchaToken();
+	} catch (error) {
+		console.warn('reCAPTCHA unavailable:', error.message);
+
+		// Notify the user clearly instead of silently failing
+		notifyObject.value = {
+			message: "This websites's spam protection was blocked by your browser or privacy extension. Please disable blockers for this site.",
+			success: false,
+		};
+		return;
+	}
+
+	try {
+		await sendEmail();
 	} catch (err) {
 		console.error('Email failed:', err);
-		notifyObject.value.message = 'Error sending email. Please try again later.';
-		notifyObject.value.success = false;
+		notifyObject.value = {
+			message: 'Error sending email. Please try again later.',
+			success: false,
+		};
 	}
 };
 
@@ -134,12 +156,27 @@ onMounted(() => {
 	if (!document.getElementById('recaptcha-script')) {
 		const script = document.createElement('script');
 		script.id = 'recaptcha-script';
-		script.src = `https://google.com/recaptcha/enterprise.js?render=${reCaptchaSiteKey}`;
+		script.src = `https://www.google.com/recaptcha/enterprise.js?render=${reCaptchaSiteKey}`;
 		script.async = true;
 		script.defer = true;
+		script.onerror = () => {
+			recaptchaBlocked.value = true;
+		};
 		document.head.appendChild(script);
 	}
 });
+
+watch(
+	() => recaptchaBlocked.value,
+	(newVal) => {
+		if (newVal) {
+			notifyObject.value = {
+				message: "This websites's spam protection was blocked by your browser or privacy extension. Please disable blockers for this site.",
+				success: false,
+			};
+		}
+	},
+);
 
 onBeforeUnmount(() => {
 	showHideLoader(false);
