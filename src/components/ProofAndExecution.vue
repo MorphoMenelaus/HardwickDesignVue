@@ -2,7 +2,7 @@
 	<section id="work" class="work-section">
 		<div class="section-container">
 			<div class="section-header">
-				<h2>How Story Meets Custom Engineering</h2>
+				<h2 class="amaranth">How Story Meets Custom Engineering</h2>
 				<p class="lead">
 					Whether you need a high-converting marketing site or a complex web application, every project is built from the ground up for
 					clarity, speed, and maintainability.
@@ -20,6 +20,7 @@
 					<ul class="tech-tags">
 						<li>Vue 3</li>
 						<li>React</li>
+						<li>Node JS</li>
 						<li>REST APIs</li>
 						<li>Role-Based UI</li>
 					</ul>
@@ -112,6 +113,7 @@
 	margin: 0;
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.5rem;
 }
 

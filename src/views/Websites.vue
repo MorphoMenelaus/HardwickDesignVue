@@ -13,8 +13,8 @@ import Copyright from '@/components/Copyright.vue';
 				<div class="panel-inner">
 					<h4 class="summary">
 						A great story falls flat if your website is slow, confusing, or inaccessible. I build fast, custom websites from the ground up
-						using clean, semantic code and WCAG accessibility standards—giving your customers a seamless experience on any device while
-						providing search engines the structure they reward.
+						using clean, semantic code and WCAG accessibility standards. Web design that gives your customers a seamless experience on any
+						device while providing search engines the structure they reward.
 					</h4>
 					<picture>
 						<source srcset="/img/BannerWebDevAd.webp" type="image/webp" />
@@ -32,9 +32,9 @@ import Copyright from '@/components/Copyright.vue';
 				<h2 class="panel-header amaranth top-header">Headless WordPress + Vue 3 & React Architecture</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
-						You shouldn't have to throw away years of content—or retrain your team on a new dashboard—just to get a fast, modern website.
-						Using this photography archive as a live production testbed, I decoupled the WordPress CMS from the front end, pairing a
-						familiar content editor with a custom Vue 3 and React interface built for speed.
+						You shouldn't have to throw away years of content or retrain your team on a new dashboard just to get a fast, modern website.
+						Using an existing WordPress website as a live production environment, I decouple the WordPress CMS from the front end &mdash;
+						pairing a familiar content editor with a custom Vue 3 or React interface built for speed.
 					</h4>
 					<picture>
 						<source srcset="/img/misc_home.webp" type="image/webp" />
@@ -51,8 +51,8 @@ import Copyright from '@/components/Copyright.vue';
 				<div class="panel-inner">
 					<h4 class="summary">
 						Built to demonstrate how complex data and relational databases translate into a clean, responsive user experience. This
-						single-page application pairs modular Vue 3 components with accessible UI patterns—delivering instant page transitions without
-						bloated templates.
+						single-page application pairs modular Vue 3 components with accessible UI patterns &mdash; delivering instant page transitions
+						without bloated templates.
 					</h4>
 					<!-- <div v-if="selectedPost">
 						<h2 v-html="cleanHtmlAnchors(selectedPost.title.rendered)"></h2>
@@ -69,8 +69,8 @@ import Copyright from '@/components/Copyright.vue';
 				<h2 class="panel-header amaranth top-header">Gary's Plastic Place &mdash; loyal client since 2012</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
-						Designed to showcase custom tradeshow, POP, and food service displays alongside raw sheet stock—structured with clean JSON-LD
-						schema so buyers can find specific products fast.
+						Designed to showcase custom tradeshow, POP, and food service displays alongside raw sheet stock and structured with clean
+						JSON-LD schema to enable search engines and buyers to find specific products fast.
 					</h4>
 					<picture>
 						<source srcset="/img/gpp_home.webp" type="image/webp" />
@@ -99,9 +99,9 @@ import Copyright from '@/components/Copyright.vue';
 				<div class="panel-inner">
 					<h4 class="summary">
 						This photography blog is a WordPress&dash;based website. When a client prefers a WordPress CMS, that can be accommodated. Using
-						customized themes or a theme of your choice, any need can be met.
+						custom developed themes or a theme of your choice, any need can be met.
 					</h4>
-					<h4 class="summary">I also consult on WordPress setups and customizations.</h4>
+					<h4 class="summary">I also consult on WordPress deployments and e&dash;commerce solutions.</h4>
 					<picture>
 						<source srcset="/img/CSSH.webp" type="image/webp" />
 						<source srcset="/img/CSSH.jpg" type="image/jpeg" />
@@ -111,17 +111,16 @@ import Copyright from '@/components/Copyright.vue';
 			</div>
 			<div class="two-panel-item">
 				<h2 class="panel-header amaranth top-header">
+					Chris Hardwick
 					<a href="https://cshardwick.com/" rel="noreferrer" title="Chris Hardwick Frontend Developer" target="_blank"
-						>Chris Hardwick Vue 3 Demo Portfolio</a
+						>Vue 3 Demo Portfolio</a
 					>
 				</h2>
 				<div class="panel-inner">
-					<h4 class="summary"></h4>
 					<h4 class="summary">
-						Creative and experienced front-end and web application developer with over 10 years of experience building fluid, modern,
-						responsive user experiences. Blending a strong background in graphic design, intuitive user interface architecture, and
-						extensive experience in relational database optimization, I seamlessly integrate user connections to the data supporting modern
-						web applications.
+						With over 15 years of experience &mdash; blending a strong background in graphic design, intuitive user interface architecture,
+						and extensive experience in relational database optimization &mdash; I seamlessly integrate user connections to the data that
+						supports modern web applications into a fluid, modern, responsive user experience.
 					</h4>
 					<picture>
 						<source srcset="/img/cshardwick_screenshot.webp" type="image/webp" />
@@ -131,20 +130,6 @@ import Copyright from '@/components/Copyright.vue';
 				</div>
 			</div>
 		</div>
-		<!-- <div class="two-panel-grid">
-			<div class="two-panel-item">
-				<h2 class="panel-header"></h2>
-				<div class="panel-inner">
-					<p></p>
-				</div>
-			</div>
-			<div class="two-panel-item">
-				<h2 class="panel-header"></h2>
-				<div class="panel-inner">
-					<p></p>
-				</div>
-			</div>
-		</div> -->
 		<Copyright />
 	</main>
 </template>

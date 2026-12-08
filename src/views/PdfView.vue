@@ -282,6 +282,10 @@ onBeforeUnmount(() => {
 </style>
 
 <style scoped>
+#page-layout {
+	padding: 0 1rem;
+}
+
 .btn {
 	margin: 0.5em 0;
 	padding: 0.7em 1em;

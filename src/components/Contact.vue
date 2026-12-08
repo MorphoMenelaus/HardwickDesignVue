@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
 				<Notifications :notifyObject="notifyObject" />
 				<div class="contact-header">
 					<p class="eyebrow">Start a Conversation</p>
-					<h2>Get a quote for your next project.</h2>
+					<h2 class="amaranth">Get a quote for your next project.</h2>
 					<p class="lead">Tell me a bit about what you're building &mdash; or click a quick prompt below to get started.</p>
 				</div>
 				<form class="contact-card" @submit.prevent="handleSubmit">
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
 }
 
 .two-panel-item .contact-section {
-	padding: 3rem 0;
+	padding: 3rem 1rem;
 	border: 1px solid var(--border-color);
 	border-radius: 0.875rem;
 }
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
 
 .contact-wrapper {
 	position: relative;
-	max-width: 48rem;
+	max-width: 40rem;
 	margin: 0 auto;
 }
 
@@ -376,8 +376,7 @@ textarea:focus {
 
 .form-footer {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
+	flex-direction: column;
 	align-items: center;
 	gap: 1rem;
 	margin-top: 0.5rem;

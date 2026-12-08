@@ -19,10 +19,10 @@
 
 	--vt-c-text-light-1: var(--vt-c-indigo);
 	--vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-	--vt-c-text-light-3: rgba(24, 24, 24, 0.80);
+	--vt-c-text-light-3: rgba(24, 24, 24, 0.8);
 	--vt-c-text-dark-1: var(--vt-c-white);
 	--vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
-	--vt-c-text-dark-3: rgba(245, 245, 245, 0.80);
+	--vt-c-text-dark-3: rgba(245, 245, 245, 0.8);
 }
 
 /* semantic color variables for this project */
@@ -67,6 +67,7 @@
 	--input-bg: #ffffff;
 	--shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
 	color: var(--text-secondary);
+	font-size: clamp(16px, 1vw, 22px);
 	line-height: 1.6;
 	transition:
 		background-color 0.25s ease,
@@ -151,46 +152,45 @@ body {
 		'Droid Sans',
 		'Helvetica Neue',
 		sans-serif;
-	font-size: clamp(16px, 1vw, 22px);
+	/* font-size: clamp(16px, 1vw, 22px); */
+	font-size: 1rem;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
 body {
-	font-family: "Roboto", sans-serif;
+	font-family: 'Roboto', sans-serif;
 	font-optical-sizing: auto;
 	font-weight: 400;
 	font-style: normal;
-	font-variation-settings:
-		"wdth" 100;
+	font-variation-settings: 'wdth' 100;
 }
 
 .roboto {
-	font-family: "Roboto", sans-serif;
+	font-family: 'Roboto', sans-serif;
 	font-optical-sizing: auto;
 	font-style: normal;
-	font-variation-settings:
-		"wdth" 100;
+	font-variation-settings: 'wdth' 100;
 }
 
 .russo-one {
-	font-family: "Russo One", sans-serif;
+	font-family: 'Russo One', sans-serif;
 	font-style: normal;
 }
 
 .amaranth {
-	font-family: "Amaranth", sans-serif;
+	font-family: 'Amaranth', sans-serif;
 	font-style: normal;
 }
 
 .amaranth-italic {
-	font-family: "Amaranth", sans-serif;
+	font-family: 'Amaranth', sans-serif;
 	font-style: italic;
 }
 
 .teko {
-	font-family: "Teko", sans-serif;
+	font-family: 'Teko', sans-serif;
 	font-optical-sizing: auto;
 	font-style: normal;
 }
@@ -274,12 +274,17 @@ strong {
 	align-self: center;
 }
 
-@media (max-width: 767px) {}
+@media (max-width: 767px) {
+}
 
-@media (min-width: 768px) {}
+@media (min-width: 768px) {
+}
 
-@media (min-width: 992px) {}
+@media (min-width: 992px) {
+}
 
-@media (min-width: 1200px) {}
+@media (min-width: 1200px) {
+}
 
-@media (min-width: 1920px) {}
+@media (min-width: 1920px) {
+}

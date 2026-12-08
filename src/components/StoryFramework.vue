@@ -10,7 +10,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 		</div>
 		<div class="section-container">
 			<div class="section-header">
-				<h2>A Website Needs to Tell a Story</h2>
+				<h2 class="amaranth">A Website Needs to Tell a Story</h2>
 				<p class="lead">
 					Any AI builder or WordPress template can assemble a webpage. Only a clear, customer-focused story earns trust and turns visitors
 					into leads.

@@ -56,11 +56,15 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 }
 
 .profile-container {
-	padding: 2.5rem;
+	padding: 1.5rem;
 	background: var(--bg-hero-gradient);
 	border: 1px solid var(--border-color);
 	border-radius: 0.875rem;
 	box-shadow: 0px 0.25rem 0.25rem rgb(128 128 128 / 10%);
+
+	@media (min-width: 1024px) {
+		padding: 2.5rem;
+	}
 }
 
 .panel-header {

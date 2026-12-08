@@ -104,6 +104,8 @@ strong {
 	justify-content: space-evenly;
 	align-items: center;
 	font-size: 1em;
+	max-width: 78rem;
+	margin: 0 auto;
 }
 
 .linkedin .logo,

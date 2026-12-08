@@ -51,13 +51,14 @@ header {
 	background-position: center;
 	background-repeat: no-repeat;
 	background-blend-mode: var(--header-bg-blend);
+	font-size: 16px;
 }
 
 #header {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	/* padding: 1em; */
+	padding: 0.5em;
 	overflow: hidden;
 }
 
@@ -79,8 +80,8 @@ h1 {
 }
 
 .logo {
-	width: 4.5rem;
-	height: 4.5rem;
+	width: 4.5em;
+	height: 4.5em;
 	object-fit: contain;
 }
 
@@ -99,7 +100,7 @@ a {
 /* Theme Bar */
 .theme-bar {
 	position: absolute;
-	right: 1rem;
+	right: 1em;
 }
 
 .theme-bar-inner {
@@ -111,9 +112,9 @@ a {
 	background: var(--bg-surface);
 	color: var(--text-primary);
 	border: 1px solid var(--border-color);
-	padding: 0.35rem 0.85rem;
-	border-radius: 2rem;
-	font-size: 0.85rem;
+	padding: 0.35em 0.85em;
+	border-radius: 2em;
+	font-size: 0.85em;
 	font-weight: 600;
 	cursor: pointer;
 	transition: all 0.2s ease;

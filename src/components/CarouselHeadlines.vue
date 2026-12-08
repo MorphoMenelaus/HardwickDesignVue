@@ -55,7 +55,8 @@ const config = {
 	autoplay: 4000,
 	wrapAround: true, // Infinite scroll loop
 	breakpoints: {
-		768: { itemsToShow: 1.5, snapAlign: 'center' },
+		300: { itemsToShow: 1, snapAlign: 'start' },
+		768: { itemsToShow: 1, snapAlign: 'start' },
 		1024: { itemsToShow: 2, snapAlign: 'start' },
 		1200: { itemsToShow: 3, snapAlign: 'start' },
 		1920: { itemsToShow: 4, snapAlign: 'start' },
