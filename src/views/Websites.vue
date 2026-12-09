@@ -12,7 +12,7 @@ import Copyright from '@/components/Copyright.vue';
 				<h2 class="panel-header amaranth">Custom Web Architecture Built for Speed and Clarity</h2>
 				<div class="panel-inner">
 					<h4 class="summary">
-						A great story falls flat if your website is slow, confusing, or inaccessible. I build fast, custom websites from the ground up
+						A great story falls flat if your website is slow, confusing, or inaccessible. We build fast, custom websites from the ground up
 						using clean, semantic code and WCAG accessibility standards. Web design that gives your customers a seamless experience on any
 						device while providing search engines the structure they reward.
 					</h4>
@@ -33,7 +33,7 @@ import Copyright from '@/components/Copyright.vue';
 				<div class="panel-inner">
 					<h4 class="summary">
 						You shouldn't have to throw away years of content or retrain your team on a new dashboard just to get a fast, modern website.
-						Using an existing WordPress website as a live production environment, I decouple the WordPress CMS from the front end &mdash;
+						Using an existing WordPress website as a live production environment, we decouple the WordPress CMS from the front end &mdash;
 						pairing a familiar content editor with a custom Vue 3 or React interface built for speed.
 					</h4>
 					<picture>
@@ -101,7 +101,7 @@ import Copyright from '@/components/Copyright.vue';
 						This photography blog is a WordPress&dash;based website. When a client prefers a WordPress CMS, that can be accommodated. Using
 						custom developed themes or a theme of your choice, any need can be met.
 					</h4>
-					<h4 class="summary">I also consult on WordPress deployments and e&dash;commerce solutions.</h4>
+					<h4 class="summary">We also consult on WordPress deployments and e&dash;commerce solutions.</h4>
 					<picture>
 						<source srcset="/img/CSSH.webp" type="image/webp" />
 						<source srcset="/img/CSSH.jpg" type="image/jpeg" />
@@ -119,7 +119,7 @@ import Copyright from '@/components/Copyright.vue';
 				<div class="panel-inner">
 					<h4 class="summary">
 						With over 15 years of experience &mdash; blending a strong background in graphic design, intuitive user interface architecture,
-						and extensive experience in relational database optimization &mdash; I seamlessly integrate user connections to the data that
+						and extensive experience in relational database optimization &mdash; we seamlessly integrate user connections to the data that
 						supports modern web applications into a fluid, modern, responsive user experience.
 					</h4>
 					<picture>

@@ -5,8 +5,8 @@
 				<p class="eyebrow">Custom Web Development &amp; Visual Design</p>
 				<h1 class="hero-title amaranth">Websites &amp; Web Apps Built Around a Story That Converts.</h1>
 				<p class="hero-subtitle">
-					I combine front-end engineering with strategic visual storytelling to build fast, bespoke digital experiences—without the bloat or
-					guesswork of cookie-cutter templates.
+					We combine front-end engineering with strategic visual storytelling to build fast, bespoke digital experiences—without the bloat
+					or guesswork of cookie-cutter templates.
 				</p>
 				<div class="hero-actions">
 					<a href="#contact" class="btn btn-primary">Start Your Project</a>
@@ -83,9 +83,9 @@
 
 /* Hero Right Visual Card */
 .visual-card {
-	background: #0f172a;
-	color: #f8fafc;
-	border: 1px solid #1e293b;
+	background: var(--bg-quote-box);
+	color: var(--text-quote-box);
+	border: 1px solid var(--border-color);
 	border-radius: 0.875rem;
 	padding: 1.5rem;
 	box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.25);
@@ -101,7 +101,7 @@
 	width: 0.65rem;
 	height: 0.65rem;
 	border-radius: 50%;
-	background: #334155;
+	background: var(--bar);
 }
 
 .metric-row {
@@ -119,19 +119,18 @@
 }
 
 .tag-blue {
-	background: rgba(59, 130, 246, 0.2);
-	color: #93c5fd;
+	background: var(--tag-blue);
+	color: var(--text-tag-blue);
 }
 
 .tag-green {
-	background: rgba(16, 185, 129, 0.2);
-	color: #6ee7b7;
+	background: var(--tag-green);
+	color: var(--text-tag-green);
 }
 
 .visual-quote {
 	font-size: 1.05rem;
 	font-weight: 500;
-	color: #e2e8f0;
 	margin: 0 0 1.5rem;
 }
 
@@ -144,7 +143,7 @@
 .bar {
 	height: 0.5rem;
 	border-radius: 0.25rem;
-	background: #1e293b;
+	background: var(--bar);
 }
 
 .bar-lg {

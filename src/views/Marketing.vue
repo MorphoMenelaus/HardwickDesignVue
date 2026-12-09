@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
 		<div id="page-layout">
 			<h2 class="page-header amaranth">Turn Complex Product Specs Into Clear Sales Tools</h2>
 			<h4 class="summary">
-				Technical buyers don’t buy what they can’t quickly understand. I design precision&dash;engineered catalogs, spec sheets, and advertising
+				Technical buyers don’t buy what they can’t quickly understand. we design precision&dash;engineered catalogs, spec sheets, and advertising
 				assets that translate dense product data into clear, persuasive visuals &mdash; helping your engineers and sales teams close deals faster
 				without sacrificing technical accuracy.
 			</h4>

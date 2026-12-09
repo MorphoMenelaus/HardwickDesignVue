@@ -406,6 +406,11 @@ canvas {
 	font-weight: bold;
 }
 
+#paging button,
+.paging-buttons button {
+	font-size: 0.8rem;
+}
+
 #show-all {
 	display: flex;
 	justify-content: center;

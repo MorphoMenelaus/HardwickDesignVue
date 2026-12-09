@@ -27,7 +27,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 							specific segments you want to reach.
 						</li>
 						<li>
-							<strong>The Stakes (Their Problem):</strong> We clarify the surface-level roadblocks they face, the frustration it causes, and
+							<strong>The Stakes (Their Problem):</strong> We clarify the roadblocks they face, the frustration it causes, and
 							why solving it matters.
 						</li>
 						<li>
@@ -60,7 +60,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 
 			<div class="engineering-bridge">
 				<p>
-					Once your story is clear, I engineer the custom design, speed, and technical architecture required to deliver it—no bloated
+					Once your story is clear, we engineer the custom design, speed, and technical architecture required to deliver it &mdash; no bloated
 					templates.
 				</p>
 			</div>
