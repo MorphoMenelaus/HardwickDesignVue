@@ -48,8 +48,8 @@ const setClassName = () => {
 #notification {
 	position: absolute;
 	inset: 0;
-	background-color: rgb(0 0 0 / 75%);
-	backdrop-filter: blur(8px);
+	background-color: rgb(0 0 0 / 60%);
+	backdrop-filter: blur(2px);
 	display: grid;
 	align-items: center;
 	justify-content: center;

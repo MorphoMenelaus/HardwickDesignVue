@@ -71,11 +71,11 @@ onBeforeUnmount(() => {
 				<h4 class="summary">
 					What started as a love for 3D modeling and animation, has led to years of creating &mdash; designing models, prototypes, and
 					renderings for manufacturing and marketing. Laying out vector drawings and designing 3D models for promotional media and CNC
-					manufacturing was not how I started this journey but I realized there is a demand for this technology I am passionate about.
+					manufacturing was not how we started this journey but we realized there is a demand for this technology we are passionate about.
 				</h4>
 				<h4 class="summary">
-					I have extensive experience creating drawings for technical manuals, instruction diagrams, and parts-breakout diagrams. Check out
-					my <RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing Design page</RouterLink> for
+					We have extensive experience creating drawings for technical manuals, instruction diagrams, and parts-breakout diagrams. Check out
+					our <RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Tech Marketing Design page</RouterLink> for
 					more examples.
 				</h4>
 			</div>

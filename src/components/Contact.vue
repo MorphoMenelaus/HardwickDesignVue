@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
 					</div>
 					<div class="form-group">
 						<label for="contact-subject">Subject</label>
-						<input id="contact-subject" v-model="form.subject" type="text" placeholder="What can I help you build?" required />
+						<input id="contact-subject" v-model="form.subject" type="text" placeholder="What can we help you build?" required />
 					</div>
 					<div class="form-group">
 						<div class="label-row">
