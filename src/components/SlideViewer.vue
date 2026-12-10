@@ -42,6 +42,10 @@ const handleKeyDown = (event) => {
 	}
 };
 
+const handleClick = (e) => {
+	if (e?.target?.id === 'inner-viewer') slideIndex(null);
+};
+
 watch(
 	() => props.slideIndex,
 	(newIndex) => {
@@ -65,8 +69,8 @@ onBeforeMount(() => {
 </script>
 
 <template>
-	<div id="viewer">
-		<div>
+	<div id="viewer" @click="handleClick($event)">
+		<div id="inner-viewer">
 			<div class="slide-wrapper">
 				<div id="loading-img" :class="showHideLoader ? 'loading' : ''">
 					<div class="spinner-comet"></div>

@@ -14,16 +14,17 @@
 					<span class="work-type">Interactive Web Applications</span>
 					<h3>Multi-Role SaaS &amp; Application Suites</h3>
 					<p>
-						Architect and build full suites of single-page applications (User-facing client portals, Admin and Reporting dashboards) with
-						dynamic role-based permissions and clean data visualization.
+						Custom-engineered single-page applications — from user-facing client portals to admin and reporting dashboards — built with
+						role-based permissions and clean data visualization.
 					</p>
 					<ul class="tech-tags">
 						<li>Vue 3</li>
 						<li>React</li>
-						<li>Node JS</li>
+						<li>Node JS / Express JS</li>
 						<li>REST APIs</li>
 						<li>Role-Based UI</li>
 					</ul>
+					<router-link to="/websites" class="card-link">Explore Web Development →</router-link>
 				</article>
 
 				<article class="work-card">
@@ -39,6 +40,7 @@
 						<li>Technical SEO</li>
 						<li>Multi-tenant Architecture</li>
 					</ul>
+					<router-link to="/marketing" class="card-link">View Marketing & Print Assets →</router-link>
 				</article>
 
 				<article class="work-card">
@@ -52,7 +54,9 @@
 						<li>UI/UX Design</li>
 						<li>Brand Identity</li>
 						<li>Design Systems</li>
+						<li>Print & Catalog Layout</li>
 					</ul>
+					<router-link to="/pdfs" class="card-link">View Marketing & Catalog PDFs →</router-link>
 				</article>
 			</div>
 		</div>
@@ -124,5 +128,10 @@
 	color: var(--text-primary);
 	padding: 0.25rem 0.65rem;
 	border-radius: 0.375rem;
+}
+
+.card-link {
+	margin-top: 0.8rem;
+	text-align: center;
 }
 </style>

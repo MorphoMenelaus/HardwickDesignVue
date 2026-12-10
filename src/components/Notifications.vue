@@ -2,30 +2,13 @@
 const props = defineProps({
 	notifyObject: Object,
 });
-
-const setClassName = () => {
-	console.log(props.notifyObject);
-	switch (true) {
-		case props.notifyObject.warning:
-			return 'warning';
-			break;
-		case props.notifyObject.success:
-			return 'success';
-			break;
-		case !props.notifyObject.success:
-			return 'error';
-			break;
-		default:
-			return '';
-	}
-};
 </script>
 
 <template>
 	<Transition name="fade">
 		<div id="notification" v-if="notifyObject.message">
 			<div id="notify-box" class="text-center">
-				<h2 :class="setClassName()">
+				<h2 :class="[props.notifyObject.success ? 'success' : props.notifyObject.warning ? 'warning' : 'error']">
 					{{ notifyObject.message }}
 				</h2>
 				<button

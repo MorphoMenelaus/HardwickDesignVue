@@ -1,8 +1,6 @@
 import { onMounted, onUnmounted, isRef, watch } from "vue";
 
 function useWindowEvent(type, handler) {
-	console.log(type);
-	console.log(handler);
 	onMounted(() => window.addEventListener(type, handler));
 	onUnmounted(() => window.removeEventListener(type, handler));
 }

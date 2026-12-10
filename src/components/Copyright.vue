@@ -13,7 +13,8 @@ const copyright = `Copyright &copy;${new Date().getFullYear()} Chris Hardwick, A
 			Hardwick Design
 		</RouterLink>
 	</p>
-	<p v-html="copyright" class="text-center copyright"></p>
+	<p class="text-center">Based in Metro Atlanta, serving businesses nationwide</p>
+	<small v-html="copyright" class="text-center copyright"></small>
 </template>
 
 <style scoped>

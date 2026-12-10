@@ -1,89 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="%VITE_META_ROBOTS%" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardwick Design | Custom Web Design & Web App Development</title>
+    <meta name="title" content="Hardwick Web Design | Custom Web Design & Web App Development" />
+    <meta
+      name="description"
+      content="Hardwick Design builds fast, custom websites and web apps engineered around a clear brand story that turns visitors into clients. Start your project today."
+    />
+    <link rel="canonical" href="https://hardwick.design/" />
+    <meta name="author" content="Chris Hardwick" />
+    <meta name="copyright" content="Copyright &copy;2026 Chris Hardwick - hardwick.design, All Rights Reserved." />
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="robots" content="%VITE_META_ROBOTS%">
-	<link rel="icon" href="/favicon.ico">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Hardwick Design | Interactive Multi-media Designs</title>
-	<meta name="title" content="Hardwick Web Design | Interactive Multi-media Designs">
-	<meta name="description"
-		content="Chris Hardwick is a creative and experienced website and web application developer with over 6 years of experience creating UI excellence and fluid User Experiences, bringing modern responsive web environments that engage users and also has an additional 8 years of graphic design and publishing expertise that was perfected in the years prior to entering the web development world. Modern website environments are necessarily and universally graphic and visual. Using indispensable languages and markup &ndash; HTML, CSS, JavaScript, Bootstrap, C#/ASP.Net &#40;MVC&#41; &ndash; Chris has experience with the entire design process, from development to delivery.">
-	<meta name="author" content="Chris Hardwick">
-	<meta name="copyright" content="Copyright &copy;2021 Chris Hardwick - hardwick.design, All Rights Reserved.">
-	<meta name="city" content="Atlanta">
-	<meta name="country" content="US">
-	<meta name="keywords" content="">
+    <!-- Open Graph / LinkedIn / Facebook / Slack -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hardwick Design" />
+    <meta property="og:title" content="Hardwick Design | Websites & Web Apps Built to Convert" />
+    <meta
+      property="og:description"
+      content="Custom front-end engineering and strategic visual storytelling—without the bloat of cookie-cutter templates."
+    />
+    <meta property="og:url" content="https://hardwick.design" />
+    <meta property="og:image" content="https://hardwick.design/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-	<!-- Open Graph / LinkedIn / Facebook / Slack -->
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://hardwick.design" />
-	<meta property="og:title" content="Hardwick Web Design | Interactive Multi-media Designs" />
-	<meta property="og:description"
-		content="Chris Hardwick is a creative and experienced website and web application developer with over 6 years of experience creating UI excellence and fluid User Experiences, bringing modern responsive web environments that engage users and also has an additional 8 years of graphic design and publishing expertise that was perfected in the years prior to entering the web development world. Modern website environments are necessarily and universally graphic and visual. Using indispensable languages and markup &ndash; HTML, CSS, JavaScript, Bootstrap, C#/ASP.Net &#40;MVC&#41; &ndash; Chris has experience with the entire design process, from development to delivery." />
-	<meta property="og:image" content="https://hardwick.design/og-preview.png" />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hardwick.design" />
+    <meta name="twitter:title" content="Hardwick Design | Websites & Web Apps Built to Convert" />
+    <meta
+      name="twitter:description"
+      content="Custom front-end engineering and strategic visual storytelling—without the bloat of cookie-cutter templates."
+    />
+    <meta name="twitter:image" content="https://hardwick.design/og-preview.png" />
 
-	<!-- Twitter / X Card -->
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:url" content="https://hardwick.design" />
-	<meta name="twitter:title" content="Hardwick Web Design | Interactive Multi-media Designs" />
-	<meta name="twitter:description"
-		content="Chris Hardwick is a creative and experienced website and web application developer with over 6 years of experience creating UI excellence and fluid User Experiences, bringing modern responsive web environments that engage users and also has an additional 8 years of graphic design and publishing expertise that was perfected in the years prior to entering the web development world. Modern website environments are necessarily and universally graphic and visual. Using indispensable languages and markup &ndash; HTML, CSS, JavaScript, Bootstrap, C#/ASP.Net &#40;MVC&#41; &ndash; Chris has experience with the entire design process, from development to delivery." />
-	<meta name="twitter:image" content="https://hardwick.design/og-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Russo+One&family=Teko:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Blocking script to prevent theme flashing
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      // If the user has never saved an override, set default to prefers-color-scheme
+      const themeToApply = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', themeToApply);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js',
+        });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', '%VITE_GA_TAG_MANAGER_ID%');
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link
-		href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Russo+One&family=Teko:wght@300..700&display=swap"
-		rel="stylesheet">
-	<script>
-		// Blocking script to prevent theme flashing
-		const savedTheme = localStorage.getItem("theme");
-		const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-		// If the user has never saved an override, set default to prefers-color-scheme
-		const themeToApply = savedTheme || (systemPrefersDark ? "dark" : "light");
-		document.documentElement.setAttribute("data-theme", themeToApply);
-	</script>
-	<!-- Google Tag Manager -->
-	<script>(function (w, d, s, l, i) {
-			w[l] = w[l] || []; w[l].push({
-				'gtm.start':
-					new Date().getTime(), event: 'gtm.js'
-			}); var f = d.getElementsByTagName(s)[0],
-				j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-					'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-		})(window, document, 'script', 'dataLayer', '%VITE_GA_TAG_MANAGER_ID%');</script>
-	<!-- End Google Tag Manager -->
-</head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=%VITE_GA_TAG_MANAGER_ID%"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
 
-<body>
-	<!-- Google Tag Manager (noscript) -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%VITE_GA_TAG_MANAGER_ID%" height="0" width="0"
-			style="display:none;visibility:hidden"></iframe></noscript>
-	<!-- End Google Tag Manager (noscript) -->
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() { dataLayer.push(arguments); }
-		gtag('js', new Date());
-
-		gtag('config', '%VITE_GA_MEASUREMENT_ID%');
-	</script>
-	<noscript>
-		<div style="width:100vw;height:100vh;">
-			<h1 style="text-align: center;">Hardwick Design</h1>
-			<h2 style="text-align: center;">This site requires javascript to function correctly.
-				<br />Please turn off any script blockers or whitelist this site.
-			</h2>
-			<h1 style="text-align: center;">Thank you.</h1>
-		</div>
-	</noscript>
-	<div id="app"></div>
-	<script type="module" src="/src/main.js"></script>
-</body>
-
+      gtag('config', '%VITE_GA_MEASUREMENT_ID%');
+    </script>
+    <noscript>
+      <div style="width: 100vw; height: 100vh">
+        <h1 style="text-align: center">Hardwick Design</h1>
+        <h2 style="text-align: center">
+          This site requires javascript to function correctly. <br />Please turn off any script blockers or whitelist this site.
+        </h2>
+        <h1 style="text-align: center">Thank you.</h1>
+      </div>
+    </noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
