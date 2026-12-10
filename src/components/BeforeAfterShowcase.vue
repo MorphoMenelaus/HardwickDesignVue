@@ -51,7 +51,7 @@ const examples = {
 			</div>
 		</div>
 
-		<div class="preview-pane" :class="activeTab">
+		<div class="preview-pane" role="tabpanel" :class="activeTab">
 			<span class="preview-badge">{{ examples[activeTab].badge }}</span>
 			<h4 class="preview-headline">{{ examples[activeTab].headline }}</h4>
 			<p class="preview-subtext">{{ examples[activeTab].subtext }}</p>

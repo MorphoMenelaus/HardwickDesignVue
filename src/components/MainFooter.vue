@@ -25,8 +25,6 @@ defineProps({
 	width: 100%;
 	margin-bottom: 2.75em;
 	padding: 2em 10% 1em;
-	/* color: var(--text-primary); */
-	/* background-color: rgb(148 189 209 / 60%); */
 	background-image: var(--profile-bg);
 }
 

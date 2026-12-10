@@ -74,9 +74,9 @@ const sendEmail = async () => {
 		let response = await fetch(request);
 
 		if (!response.ok) {
-			throw new Error(`HTTP error! status: ${response.status}`);
 			notifyObject.value.message = 'Error sending email. Please try again later.';
 			notifyObject.value.success = false;
+			throw new Error(`HTTP error! status: ${response.status}`);
 		}
 
 		const data = await response.json();
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 }
 
 .email-icon::after {
-	top: 0.8em;
+	top: 0.9em;
 	right: 1em;
 }
 

@@ -18,11 +18,11 @@ const toggleTheme = () => {
 			<picture>
 				<source type="image/webp" srcset="/icons/CSHorb-0border-256.webp" />
 				<source type="image/png" srcset="/icons/CSHorb-0border-256.png" />
-				<img src="/icons/CSHorb-0border-256.png" class="logo" alt="Hardwick Web Design Home" />
+				<img src="/icons/CSHorb-0border-256.png" class="logo" alt="Hardwick Design Home" />
 			</picture>
 		</RouterLink>
 		<RouterLink to="/" title="Home">
-			<h1 class="header-h1 amaranth">Hardwick Design</h1>
+			<span class="header-h1 amaranth">Hardwick Design</span>
 		</RouterLink>
 		<div class="theme-bar">
 			<div class="theme-bar-inner">
@@ -62,11 +62,9 @@ header {
 	overflow: hidden;
 }
 
-h1 {
-	/* color: var(--vt-c-text-light-3); */
+.header-h1 {
 	color: inherit;
 	font-size: 3em;
-	/* font-weight: bold; */
 	line-height: 1.8em;
 	text-transform: uppercase;
 }
