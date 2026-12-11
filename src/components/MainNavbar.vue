@@ -8,7 +8,8 @@ defineProps({
 
 const showHideLoader = inject('showHideLoader');
 
-const app = ref(null);
+const hamburger = ref(null);
+const mobileNav = ref(null);
 const isScrolled = ref(false);
 const mobileMenuShow = ref(false);
 const startY = ref(null);
@@ -19,6 +20,18 @@ const handleScroll = () => {
 
 const showHideNav = () => {
 	mobileMenuShow.value = mobileMenuShow.value ? false : true;
+};
+
+const closeMobileMenu = () => {
+	mobileMenuShow.value = false;
+};
+
+const handleDocumentPointerDown = (event) => {
+	const target = event.target;
+	if (!(target instanceof Node)) return;
+	if (hamburger.value?.contains(target) || mobileNav.value?.contains(target)) return;
+
+	closeMobileMenu();
 };
 
 const handleTouchStart = (event) => {
@@ -35,15 +48,12 @@ const handleTouchEnd = (event) => {
 };
 
 onMounted(() => {
-	app.value = document.getElementById('app');
-	app.value.addEventListener('click', (e) => {
-		if (!e?.target?.id) return;
-		if (e.target.id !== 'hamburger' && e.target.parentElement.id !== 'hamburger') mobileMenuShow.value = false;
-	});
+	document.addEventListener('pointerdown', handleDocumentPointerDown);
 	window.addEventListener('scroll', handleScroll);
 });
 
 onUnmounted(() => {
+	document.removeEventListener('pointerdown', handleDocumentPointerDown);
 	window.removeEventListener('scroll', handleScroll);
 });
 </script>
@@ -51,7 +61,7 @@ onUnmounted(() => {
 <template>
 	<div id="mobile-container">
 		<div v-if="isMobile" class="mobile-menu-icon">
-			<div id="hamburger" @click="showHideNav()">
+			<div id="hamburger" ref="hamburger" @click="showHideNav()">
 				<div></div>
 				<div></div>
 				<div></div>
@@ -66,14 +76,14 @@ onUnmounted(() => {
 	<Transition name="slide-down">
 		<nav
 			v-if="!isMobile || mobileMenuShow"
+			ref="mobileNav"
 			class="russo-one"
 			:class="['navbar', { 'is-scrolled': isScrolled }, { mobile: isMobile }]"
 			@touchstart="handleTouchStart"
 			@touchend="handleTouchEnd"
-			@click="showHideNav"
 		>
 			<div class="nav-container">
-				<div class="menu">
+				<div class="menu" @click="closeMobileMenu">
 					<RouterLink to="/" title="Overview">Overview</RouterLink>
 					<RouterLink to="/websites" title="Custom Responsive Web Design & Development">Web Development</RouterLink>
 					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Marketing Assets</RouterLink>
