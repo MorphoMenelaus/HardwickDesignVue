@@ -73,6 +73,7 @@
 	--accent-soft-text: #1e40af;
 	--input-bg: #ffffff;
 	--shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+	--work-card-shadow: rgb(0 102 255 / 80%);
 	color: var(--text-secondary);
 	font-size: clamp(16px, 1vw, 22px);
 	line-height: 1.6;
@@ -127,13 +128,14 @@
 	--accent-soft-text: #93c5fd;
 	--input-bg: #0f172a;
 	--shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+	--work-card-shadow: rgb(68 0 255 / 80%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* @media (prefers-reduced-motion: no-preference) {
 	:root {
 		scroll-behavior: smooth;
 	}
-}
+} */
 
 *,
 *::before,

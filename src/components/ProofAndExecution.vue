@@ -10,53 +10,59 @@
 			</div>
 
 			<div class="three-col-grid">
-				<article class="work-card">
-					<span class="work-type">Interactive Web Applications</span>
-					<h3>Multi-Role SaaS &amp; Application Suites</h3>
-					<p>
-						Custom-engineered single-page applications — from user-facing client portals to admin and reporting dashboards — built with
-						role-based permissions and clean data visualization.
-					</p>
-					<ul class="tech-tags">
-						<li>Vue 3</li>
-						<li>React</li>
-						<li>Node JS / Express JS</li>
-						<li>REST APIs</li>
-						<li>Role-Based UI</li>
-					</ul>
-					<router-link to="/websites" class="card-link">Explore Web Development →</router-link>
+				<article>
+					<router-link to="/websites" class="work-card">
+						<span class="work-type">Interactive Web Applications</span>
+						<h3>Multi-Role SaaS &amp; Application Suites</h3>
+						<p>
+							Custom-engineered single-page applications from user-facing client portals to admin and reporting dashboards — built with
+							role-based permissions and clean data visualization.
+						</p>
+						<ul class="tech-tags">
+							<li>Vue 3</li>
+							<li>React</li>
+							<li>Node JS / Express JS</li>
+							<li>REST APIs</li>
+							<li>Role-Based UI</li>
+						</ul>
+						<span class="card-link">Explore Web Development →</span>
+					</router-link>
 				</article>
 
-				<article class="work-card">
-					<span class="work-type">High-Conversion Marketing Sites</span>
-					<h3>Custom Brand &amp; Product Platforms</h3>
-					<p>
-						Design responsive, accessible web platforms supporting dozens of custom client sites—combining modern SEO schema, fast load
-						times, and tailored visual branding.
-					</p>
-					<ul class="tech-tags">
-						<li>Responsive UI</li>
-						<li>WCAG / ADA Accessibility</li>
-						<li>Technical SEO</li>
-						<li>Multi-tenant Architecture</li>
-					</ul>
-					<router-link to="/marketing" class="card-link">View Marketing & Print Assets →</router-link>
+				<article>
+					<router-link to="/marketing" class="work-card">
+						<span class="work-type">High-Conversion Marketing Sites</span>
+						<h3>Custom Brand &amp; Product Platforms</h3>
+						<p>
+							Design responsive, accessible web platforms supporting dozens of custom client sites — combining modern SEO schema, fast load
+							times, and tailored visual branding.
+						</p>
+						<ul class="tech-tags">
+							<li>Responsive UI</li>
+							<li>WCAG / ADA Accessibility</li>
+							<li>Technical SEO</li>
+							<li>Multi-tenant Architecture</li>
+						</ul>
+						<span class="card-link">View Marketing & Print Assets →</span>
+					</router-link>
 				</article>
 
-				<article class="work-card">
-					<span class="work-type">Visual &amp; Technical Communication</span>
-					<h3>Design Systems &amp; Product Collateral</h3>
-					<p>
-						Over a decade of graphic design and technical layout experience—ensuring typography, brand assets, and user flows work together
-						seamlessly across web and print.
-					</p>
-					<ul class="tech-tags">
-						<li>UI/UX Design</li>
-						<li>Brand Identity</li>
-						<li>Design Systems</li>
-						<li>Print & Catalog Layout</li>
-					</ul>
-					<router-link to="/pdfs" class="card-link">View Marketing & Catalog PDFs →</router-link>
+				<article>
+					<router-link to="/pdfs" class="work-card">
+						<span class="work-type">Visual &amp; Technical Communication</span>
+						<h3>Design Systems &amp; Product Collateral</h3>
+						<p>
+							Over a decade of graphic design and technical layout experience — ensuring typography, brand assets, and user flows work
+							together seamlessly across web and print.
+						</p>
+						<ul class="tech-tags">
+							<li>UI/UX Design</li>
+							<li>Brand Identity</li>
+							<li>Design Systems</li>
+							<li>Print & Catalog Layout</li>
+						</ul>
+						<span class="card-link">View Marketing & Catalog PDFs →</span>
+					</router-link>
 				</article>
 			</div>
 		</div>
@@ -86,6 +92,25 @@
 	display: flex;
 	flex-direction: column;
 	box-shadow: var(--shadow-card);
+	text-decoration: none;
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s,
+		border-color 0.2s;
+	box-shadow: 0px 0px 0px rgb(0 0 0 / 0%);
+}
+
+.work-card:hover,
+.work-card:focus-visible {
+	box-shadow: 0px 1px 6px 2px var(--work-card-shadow);
+	border-color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.work-card:hover,
+	.work-card:focus-visible {
+		transform: scale(1.01);
+	}
 }
 
 .work-type {
@@ -131,7 +156,14 @@
 }
 
 .card-link {
-	margin-top: 0.8rem;
 	text-align: center;
+	margin-top: 0.8rem;
+	background: #3b82f6;
+	color: #fff;
+	width: fit-content;
+	padding: 0 1em;
+	margin: 1em auto 0;
+	border-radius: 1em;
+	text-decoration: none;
 }
 </style>

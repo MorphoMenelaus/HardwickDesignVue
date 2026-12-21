@@ -23,7 +23,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 					<p class="controlling-idea"><strong>The Goal:</strong> Uncovering real solutions for your audience.</p>
 					<ul class="framework-list">
 						<li>
-							<strong>The Hero (Your Customer):</strong> We shift the spotlight off your company bio and onto the people you serve—the
+							<strong>The Hero (Your Customer):</strong> We shift the spotlight off your company bio and onto the people you serve — the
 							specific segments you want to reach.
 						</li>
 						<li>
