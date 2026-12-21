@@ -355,6 +355,10 @@ textarea {
 		box-shadow 0.2s ease;
 }
 
+textarea#contact-message {
+    height: 5em;
+}
+
 input:focus,
 textarea:focus {
 	outline: none;

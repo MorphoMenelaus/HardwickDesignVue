@@ -39,14 +39,12 @@
 	background: radial-gradient(circle, rgb(213 0 255 / 75%) 0%, rgba(2, 6, 24, 0) 20%);
 }
 
-@media (prefers-color-scheme: dark) {
-	.one {
-		background: radial-gradient(circle, rgb(253 0 255 / 50%) 0%, rgba(2, 6, 24, 0) 60%);
-	}
+[data-theme='dark'] .one {
+	background: radial-gradient(circle, rgb(253 0 255 / 50%) 0%, rgba(2, 6, 24, 0) 60%);
+}
 
-	.mobile .one {
-		background: radial-gradient(circle, rgb(253 0 255 / 50%) 0%, rgba(2, 6, 24, 0) 20%);
-	}
+[data-theme='dark'] .mobile .one {
+	background: radial-gradient(circle, rgb(253 0 255 / 50%) 0%, rgba(2, 6, 24, 0) 20%);
 }
 
 .two {
@@ -59,14 +57,12 @@
 	background: radial-gradient(circle, rgb(0 112 255 / 90%) 0%, rgba(2, 6, 24, 0) 20%);
 }
 
-@media (prefers-color-scheme: dark) {
-	.two {
-		background: radial-gradient(circle, rgb(0 112 255 / 70%) 0%, rgba(2, 6, 24, 0) 55%);
-	}
+[data-theme='dark'] .two {
+	background: radial-gradient(circle, rgb(0 112 255 / 70%) 0%, rgba(2, 6, 24, 0) 55%);
+}
 
-	.mobile .two {
-		background: radial-gradient(circle, rgb(0 112 255 / 70%) 0%, rgba(2, 6, 24, 0) 20%);
-	}
+[data-theme='dark'] .mobile .two {
+	background: radial-gradient(circle, rgb(0 112 255 / 70%) 0%, rgba(2, 6, 24, 0) 20%);
 }
 
 #bg-parent.animate {
