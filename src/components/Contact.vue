@@ -14,6 +14,7 @@ const notifyObject = ref({
 const disabled = ref(false);
 const token = ref('');
 const recaptchaBlocked = ref(false);
+const isRateLimited = ref(false);
 
 const suggestedMessages = [
 	{
@@ -72,14 +73,22 @@ const sendEmail = async () => {
 		});
 
 		let response = await fetch(request);
+		const data = await response.json().catch(() => ({}));
 
 		if (!response.ok) {
+			if (response.status === 429) {
+				// Use the server's exact rate-limit guidance ("Please try again in 15 minutes.")
+				notifyObject.value.message = data.message || 'Too many requests. Please wait a few minutes and try again.';
+				notifyObject.value.success = false;
+				isRateLimited.value = true;
+				return;
+			}
+
 			notifyObject.value.message = 'Error sending email. Please try again later.';
 			notifyObject.value.success = false;
 			throw new Error(`HTTP error! status: ${response.status}`);
 		}
 
-		const data = await response.json();
 		if (data.success) {
 			notifyObject.value.message = data?.message || 'Email sent successfully.';
 			notifyObject.value.success = data?.success || true;
@@ -356,7 +365,7 @@ textarea {
 }
 
 textarea#contact-message {
-    height: 5em;
+	height: 5em;
 }
 
 input:focus,
