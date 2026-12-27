@@ -8,61 +8,58 @@
 					clarity, speed, and maintainability.
 				</p>
 			</div>
-
 			<div class="three-col-grid">
-				<article>
-					<router-link to="/websites" class="work-card">
-						<span class="work-type">Interactive Web Applications</span>
-						<h3>Multi-Role SaaS &amp; Application Suites</h3>
-						<p>
-							Custom-engineered single-page applications from user-facing client portals to admin and reporting dashboards — built with
-							role-based permissions and clean data visualization.
-						</p>
-						<ul class="tech-tags">
-							<li>Vue 3</li>
-							<li>React</li>
-							<li>Node JS / Express JS</li>
-							<li>REST APIs</li>
-							<li>Role-Based UI</li>
-						</ul>
-						<span class="card-link">Explore Web Development →</span>
-					</router-link>
+				<article class="work-card">
+					<span class="work-type">Interactive Web Applications</span>
+					<h3>
+						<router-link to="/websites" class="card-primary-link access"> Multi-Role SaaS &amp; Application Suites </router-link>
+					</h3>
+					<p>
+						Custom-engineered single-page applications from user-facing client portals to admin and reporting dashboards — built with
+						role-based permissions and clean data visualization.
+					</p>
+					<ul class="tech-tags">
+						<li>Vue 3</li>
+						<li>React</li>
+						<li>Node JS / Express JS</li>
+						<li>REST APIs</li>
+						<li>Role-Based UI</li>
+					</ul>
+					<span class="card-link" aria-hidden="true">Explore Web Development →</span>
 				</article>
-
-				<article>
-					<router-link to="/marketing" class="work-card">
-						<span class="work-type">High-Conversion Marketing Sites</span>
-						<h3>Custom Brand &amp; Product Platforms</h3>
-						<p>
-							Design responsive, accessible web platforms supporting dozens of custom client sites — combining modern SEO schema, fast load
-							times, and tailored visual branding.
-						</p>
-						<ul class="tech-tags">
-							<li>Responsive UI</li>
-							<li>WCAG / ADA Accessibility</li>
-							<li>Technical SEO</li>
-							<li>Multi-tenant Architecture</li>
-						</ul>
-						<span class="card-link">View Marketing & Print Assets →</span>
-					</router-link>
+				<article class="work-card">
+					<span class="work-type">High-Conversion Marketing Sites</span>
+					<h3>
+						<router-link to="/websites" class="card-primary-link access">Custom Brand &amp; Product Platforms</router-link>
+					</h3>
+					<p>
+						Design responsive, accessible web platforms supporting dozens of custom client sites — combining modern SEO schema, fast load
+						times, and tailored visual branding.
+					</p>
+					<ul class="tech-tags">
+						<li>Responsive UI</li>
+						<li>WCAG / ADA Accessibility</li>
+						<li>Technical SEO</li>
+						<li>Multi-tenant Architecture</li>
+					</ul>
+					<span class="card-link" aria-hidden="true">View Marketing & Print Assets →</span>
 				</article>
-
-				<article>
-					<router-link to="/pdfs" class="work-card">
-						<span class="work-type">Visual &amp; Technical Communication</span>
-						<h3>Design Systems &amp; Product Collateral</h3>
-						<p>
-							Over a decade of graphic design and technical layout experience — ensuring typography, brand assets, and user flows work
-							together seamlessly across web and print.
-						</p>
-						<ul class="tech-tags">
-							<li>UI/UX Design</li>
-							<li>Brand Identity</li>
-							<li>Design Systems</li>
-							<li>Print & Catalog Layout</li>
-						</ul>
-						<span class="card-link">View Marketing & Catalog PDFs →</span>
-					</router-link>
+				<article class="work-card">
+					<span class="work-type">Visual &amp; Technical Communication</span>
+					<h3>
+						<router-link to="/websites" class="card-primary-link access">Design Systems &amp; Product Collateral</router-link>
+					</h3>
+					<p>
+						Over a decade of graphic design and technical layout experience — ensuring typography, brand assets, and user flows work
+						together seamlessly across web and print.
+					</p>
+					<ul class="tech-tags">
+						<li>UI/UX Design</li>
+						<li>Brand Identity</li>
+						<li>Design Systems</li>
+						<li>Print & Catalog Layout</li>
+					</ul>
+					<span class="card-link" aria-hidden="true">View Marketing &amp; Catalog PDFs →</span>
 				</article>
 			</div>
 		</div>
@@ -85,6 +82,7 @@
 }
 
 .work-card {
+	position: relative;
 	background: var(--bg-surface);
 	border: 1px solid var(--border-subtle);
 	border-radius: 0.75rem;
@@ -101,9 +99,10 @@
 }
 
 .work-card:hover,
-.work-card:focus-visible {
+.work-card:focus-visible,
+.work-card:focus-within {
 	box-shadow: 0px 1px 6px 2px var(--work-card-shadow);
-	border-color: #fff;
+	border-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -157,13 +156,25 @@
 
 .card-link {
 	text-align: center;
-	margin-top: 0.8rem;
-	background: #3b82f6;
+	background: #1d4ed8;
 	color: #fff;
 	width: fit-content;
-	padding: 0 1em;
-	margin: 1em auto 0;
-	border-radius: 1em;
+	padding: 0.25rem 1rem;
+	margin: 1rem auto 0;
+	border-radius: 1rem;
+	font-weight: 600;
+}
+
+.card-primary-link {
+	color: inherit;
 	text-decoration: none;
+}
+
+/* Makes the entire .work-card clickable while keeping screen-reader link text concise */
+.card-primary-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 0.75rem;
 }
 </style>

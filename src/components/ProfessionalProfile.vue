@@ -10,7 +10,7 @@ defineProps({
 </script>
 <template>
 	<div class="footer-logo-block">
-		<RouterLink v-if="profileLink" to="/about" class="profile" title="Contact Hardwick Web Design">
+		<RouterLink v-if="profileLink" to="/about" class="profile access">
 			<picture>
 				<source type="image/webp" srcset="/img/Chris_Hardwick_200.webp" />
 				<source type="image/jpeg" srcset="/img/Chris_Hardwick_200.jpg" />
@@ -20,7 +20,7 @@ defineProps({
 		<div>
 			<div v-if="header">
 				<h2 class="amaranth center">Chris Hardwick</h2>
-				<h4 class="center">Designer &mdash; Developer</h4>
+				<p class="role-subtitle center">Designer &mdash; Developer</p>
 			</div>
 			<p>
 				Creative and experienced front-end and web application developer with over 10 years of experience building fluid, modern, responsive
@@ -33,16 +33,10 @@ defineProps({
 				relying solely on media queries at rigid device breakpoints, I&nbsp;use modern CSS functions like clamp(), min(), and max() for
 				fluid typography and container queries for truly modular, responsive components.
 			</p>
-			<picture class="bio-pic" v-if="bioPic">
+			<picture v-if="bioPic" class="bio-pic">
 				<source type="image/webp" srcset="/img/Chris_Hardwick_200.webp" />
 				<source type="image/jpeg" srcset="/img/Chris_Hardwick_200.jpg" />
-				<img
-					src="/img/Chris_Hardwick_200.jpg"
-					title="Chris Hardwick, Web Designer"
-					alt="Chris Hardwick, Web Designer"
-					width="140"
-					height="140"
-				/>
+				<img src="/img/Chris_Hardwick_200.jpg" alt="Portrait of Chris Hardwick" width="140" height="140" />
 			</picture>
 			<p>
 				I&nbsp;treat media queries as a tool to enhance the layout when a design naturally breaks, while ensuring performance is optimized
@@ -58,19 +52,13 @@ defineProps({
 				Hardwick
 			</p>
 		</div>
-		<a
-			v-if="linkedinLink"
-			class="linkedin"
-			href="https://linkedin.com/in/cs-hardwick"
-			title="See Chris Hardwick on LinkedIn"
-			target="_blank"
-			rel="noreferrer"
-		>
+		<a v-if="linkedinLink" class="linkedin access" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
 			<picture>
 				<source type="image/webp" srcset="/icons/LinkedIn_logo_initials.webp" />
 				<source type="image/png" srcset="/icons/LinkedIn_logo_initials.png" />
-				<img src="/icons/LinkedIn_logo_initials.png" class="logo" alt="See Chris Hardwick on LinkedIn" />
+				<img src="/icons/LinkedIn_logo_initials.png" class="logo" alt="See Chris Hardwick on LinkedIn" width="64" height="64" />
 			</picture>
+			<span class="sr-only"> (opens in a new tab)</span>
 		</a>
 	</div>
 </template>
@@ -88,6 +76,19 @@ h2 {
 p {
 	text-indent: 1.5em;
 	margin-bottom: 1em;
+}
+
+p.role-subtitle {
+	font-size: 1.5em;
+	line-height: 1.25;
+	margin: .8em auto;
+}
+
+
+.role-subtitle {
+	text-indent: 0;
+	font-weight: 600;
+	margin-bottom: 0.8rem;
 }
 
 .center {

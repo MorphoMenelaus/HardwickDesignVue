@@ -1,20 +1,20 @@
-<script setup>
-const copyright = `Copyright &copy;${new Date().getFullYear()} Chris Hardwick, All Rights Reserved.`;
-</script>
 <template>
-	<p class="copyright-notice">
-		<span>Website design by</span>
-		<RouterLink to="/about#contact" title="Visit Hardwick Design" target="_blank" rel="noreferrer">
-			<picture>
-				<source type="image/webp" srcset="/icons/CSHorb-0border-32.webp" width="32" height="32" />
-				<source type="image/png" srcset="/icons/CSHorb-0border-32.png" width="32" height="32" />
-				<img src="/icons/CSHorb-0border-32.png" alt="Visit Hardwick Design" width="32" height="32" />
-			</picture>
-			Hardwick Design
-		</RouterLink>
-	</p>
-	<p class="text-center">Based in Metro Atlanta, serving businesses nationwide</p>
-	<small v-html="copyright" class="text-center copyright"></small>
+	<footer class="site-footer">
+		<p class="copyright-notice">
+			<span>Website design by</span>
+			<RouterLink to="/about#contact" class="access" target="_blank" rel="noopener noreferrer">
+				<picture>
+					<source type="image/webp" srcset="/icons/CSHorb-0border-32.webp" width="32" height="32" />
+					<source type="image/png" srcset="/icons/CSHorb-0border-32.png" width="32" height="32" />
+					<img src="/icons/CSHorb-0border-32.png" alt="" width="32" height="32" />
+				</picture>
+				<span>Hardwick Design</span>
+				<span class="sr-only"> (opens in a new tab)</span>
+			</RouterLink>
+		</p>
+		<p class="text-center">Based in Metro Atlanta, serving businesses nationwide</p>
+		<small class="text-center copyright"> Copyright &copy; {{ new Date().getFullYear() }} Chris Hardwick, All Rights Reserved. </small>
+	</footer>
 </template>
 
 <style scoped>
@@ -37,6 +37,12 @@ const copyright = `Copyright &copy;${new Date().getFullYear()} Chris Hardwick, A
 }
 
 .copyright {
+	display: block;
 	margin-bottom: 1em;
+}
+
+a {
+	color: #1d4ed8;
+	font-weight: 600;
 }
 </style>

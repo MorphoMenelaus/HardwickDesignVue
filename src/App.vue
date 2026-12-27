@@ -73,7 +73,14 @@ onBeforeMount(() => {
 
 	<MainNavbar :isMobile="isMobile" :isMobileLandscape="isMobileLandscape" />
 
-	<RouterView id="view" :windowWidth="windowWidth" :isMobile="isMobile" :class="isMobile ? 'mobile' : ''" :theme="theme" />
+	<RouterView
+		id="main-content"
+		tabindex="-1"
+		:windowWidth="windowWidth"
+		:isMobile="isMobile"
+		:class="isMobile ? 'mobile' : ''"
+		:theme="theme"
+	/>
 
 	<MainFooter :isMobile="isMobile" />
 </template>

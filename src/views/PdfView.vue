@@ -512,7 +512,7 @@ label[for='show-all-pages'] {
 }
 
 @media (max-width: 1023px) {
-	#view {
+	#main-content {
 		margin-top: 4em;
 		margin-bottom: 3em;
 	}

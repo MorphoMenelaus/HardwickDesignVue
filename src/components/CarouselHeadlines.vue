@@ -14,38 +14,31 @@ const shuffledHeadlines = ref([]);
 const headlines = [
 	{
 		id: 1,
-		title: '',
-		headline: 'Creative and experienced web development; building striking and engaging websites',
+		headline: 'Custom websites engineered for speed, clarity, and lead generation',
 	},
 	{
 		id: 2,
-		title: '',
-		headline: 'More than 10 years creating modern, responsive user interfaces and experiences',
+		headline: '10 years crafting responsive interfaces across web and mobile',
 	},
 	{
 		id: 3,
-		title: '',
-		headline: 'Proven track record of collaborating with teams to launch successful web ecosystems',
+		headline: 'Full-stack web applications built with Vue 3, React, and Node.js',
 	},
 	{
 		id: 4,
-		title: '',
-		headline: 'Building complete brand programs — logos, infographics, vector art, brochures, and digital assets',
+		headline: 'Complete brand programs — logos, vector art, brochures, and digital assets',
 	},
 	{
 		id: 5,
-		title: '',
-		headline: '3D modeling, printing, rendering, and Animation',
+		headline: '3D product modeling, rendering, animation, and rapid prototyping',
 	},
 	{
 		id: 6,
-		title: '',
-		headline: 'Extensive experience illustrating parts-breakout diagrams for technical or instructional manuals',
+		headline: 'Technical parts-breakout diagrams and clear instructional manuals',
 	},
 	{
 		id: 7,
-		title: '',
-		headline: 'Custom responsive web development emphasizing semantic design and WCAG standards for accessibility',
+		headline: 'Semantic, WCAG-accessible frontend architecture built to last',
 	},
 ];
 
@@ -54,7 +47,7 @@ const config = {
 	itemsToShow: 1.5,
 	snapAlign: 'center',
 	autoplay: 4000,
-	wrapAround: true, // Infinite scroll loop
+	wrapAround: true,
 	breakpoints: {
 		300: { itemsToShow: 1, snapAlign: 'start' },
 		768: { itemsToShow: 1, snapAlign: 'start' },

@@ -1,27 +1,54 @@
 <script setup>
+import { ref, watch, nextTick } from 'vue';
+import { useWindowEvent } from '@/composables/useCommonEvents.js';
+
 const props = defineProps({
-	notifyObject: Object,
+	notifyObject: {
+		type: Object,
+		required: true,
+	},
+});
+
+const emit = defineEmits(['close']);
+const closeBtnRef = ref(null);
+let previouslyFocused = null;
+
+const closeNotification = () => {
+	props.notifyObject.message = '';
+	props.notifyObject.success = false;
+	props.notifyObject.warning = false;
+	emit('close');
+};
+
+watch(
+	() => props.notifyObject.message,
+	async (newMsg) => {
+		if (newMsg) {
+			previouslyFocused = document.activeElement;
+			await nextTick();
+			closeBtnRef.value?.focus();
+		} else if (previouslyFocused instanceof HTMLElement) {
+			previouslyFocused.focus();
+			previouslyFocused = null;
+		}
+	},
+);
+
+useWindowEvent('keydown', (e) => {
+	if (e.key === 'Escape' && props.notifyObject.message) {
+		closeNotification();
+	}
 });
 </script>
 
 <template>
 	<Transition name="fade">
-		<div id="notification" v-if="notifyObject.message">
-			<div id="notify-box" class="text-center">
-				<h2 :class="[props.notifyObject.success ? 'success' : props.notifyObject.warning ? 'warning' : 'error']">
+		<div v-if="notifyObject.message" id="notification" @click.self="closeNotification">
+			<div id="notify-box" class="text-center" role="alertdialog" aria-modal="true" aria-labelledby="notify-heading">
+				<h2 id="notify-heading" :class="[props.notifyObject.success ? 'success' : props.notifyObject.warning ? 'warning' : 'error']">
 					{{ notifyObject.message }}
 				</h2>
-				<button
-					class="btn"
-					@click="
-						notifyObject.message = '';
-						notifyObject.success = false;
-						notifyObject.warning = false;
-					"
-					title="Close notification"
-				>
-					Close
-				</button>
+				<button ref="closeBtnRef" type="button" class="btn" @click="closeNotification">Close</button>
 			</div>
 		</div>
 	</Transition>
@@ -61,19 +88,18 @@ h2 {
 }
 
 .success {
-	color: #00ff00;
+	color: #4ade80;
 }
 .error {
-	color: #ff0000;
+	color: #f87171;
 }
 .warning {
-	color: #ffff00;
+	color: #facc15;
 }
 
 @media (min-width: 1024px) {
 	h2 {
 		font-size: 2rem;
-		/* line-height: 3 */
 	}
 }
 </style>

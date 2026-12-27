@@ -4,7 +4,7 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 
 <template>
 	<section id="story-framework" class="story-section">
-		<div id="bg-parent">
+		<div id="bg-parent" aria-hidden="true">
 			<div class="one"></div>
 			<div class="two"></div>
 		</div>
@@ -27,8 +27,8 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 							specific segments you want to reach.
 						</li>
 						<li>
-							<strong>The Stakes (Their Problem):</strong> We clarify the roadblocks they face, the frustration it causes, and
-							why solving it matters.
+							<strong>The Stakes (Their Problem):</strong> We clarify the roadblocks they face, the frustration it causes, and why solving
+							it matters.
 						</li>
 						<li>
 							<strong>The Obstacle:</strong> We identify the bad alternatives or industry confusion standing in their way and position your
@@ -60,8 +60,8 @@ import BeforeAfterShowcase from '@/components/BeforeAfterShowcase.vue';
 
 			<div class="engineering-bridge">
 				<p>
-					Once your story is clear, we engineer the custom design, speed, and technical architecture required to deliver it &mdash; no bloated
-					templates.
+					Once your story is clear, we engineer the custom design, speed, and technical architecture required to deliver it &mdash; no
+					bloated templates.
 				</p>
 			</div>
 		</div>

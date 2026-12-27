@@ -145,7 +145,7 @@ import Copyright from '@/components/Copyright.vue';
 	color: #b3dbff;
 }
 
-#view {
+#main-content {
 	padding: 0 1em;
 }
 

@@ -2,6 +2,34 @@
 import { ref } from 'vue';
 
 const activeTab = ref('after');
+const beforeTabRef = ref(null);
+const afterTabRef = ref(null);
+
+const handleTabKeydown = (event) => {
+	const tabs = [
+		{ key: 'before', el: beforeTabRef.value },
+		{ key: 'after', el: afterTabRef.value },
+	];
+	const currentIndex = tabs.findIndex((t) => t.key === activeTab.value);
+	let nextIndex = currentIndex;
+
+	if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+		nextIndex = (currentIndex + 1) % tabs.length;
+	} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+		nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+	} else if (event.key === 'Home') {
+		nextIndex = 0;
+	} else if (event.key === 'End') {
+		nextIndex = tabs.length - 1;
+	} else {
+		return;
+	}
+
+	event.preventDefault();
+	activeTab.value = tabs[nextIndex].key;
+	tabs[nextIndex].el?.focus();
+};
+
 const examples = {
 	before: {
 		badge: 'Typical or AI Generated Site',
@@ -29,21 +57,29 @@ const examples = {
 				<h3>See the Difference in Practice</h3>
 				<p>Toggle between a typical or AI generated headline and a story-driven approach:</p>
 			</div>
-			<div class="toggle-group" role="tablist" aria-label="Copy comparison">
+			<div class="toggle-group" role="tablist" aria-label="Website messaging comparison" @keydown="handleTabKeydown">
 				<button
+					id="tab-before"
+					ref="beforeTabRef"
 					type="button"
 					role="tab"
+					:class="['toggle-btn access', { active: activeTab === 'before' }]"
 					:aria-selected="activeTab === 'before'"
-					:class="['toggle-btn', { active: activeTab === 'before' }]"
+					aria-controls="preview-panel"
+					:tabindex="activeTab === 'before' ? 0 : -1"
 					@click="activeTab = 'before'"
 				>
 					Before (Typical)
 				</button>
 				<button
+					id="tab-after"
+					ref="afterTabRef"
 					type="button"
 					role="tab"
+					:class="['toggle-btn access', { active: activeTab === 'after' }]"
 					:aria-selected="activeTab === 'after'"
-					:class="['toggle-btn', { active: activeTab === 'after' }]"
+					aria-controls="preview-panel"
+					:tabindex="activeTab === 'after' ? 0 : -1"
 					@click="activeTab = 'after'"
 				>
 					After (Story-Driven)
@@ -51,7 +87,7 @@ const examples = {
 			</div>
 		</div>
 
-		<div class="preview-pane" role="tabpanel" :class="activeTab">
+		<div id="preview-panel" class="preview-pane" role="tabpanel" :aria-labelledby="`tab-${activeTab}`" :class="activeTab" tabindex="0">
 			<span class="preview-badge">{{ examples[activeTab].badge }}</span>
 			<h4 class="preview-headline">{{ examples[activeTab].headline }}</h4>
 			<p class="preview-subtext">{{ examples[activeTab].subtext }}</p>

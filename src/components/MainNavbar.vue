@@ -1,5 +1,6 @@
 <script setup>
-import { ref, inject, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, inject, onMounted, onUnmounted } from 'vue';
+import { useWindowEvent } from '@/composables/useCommonEvents.js';
 
 defineProps({
 	isMobile: Boolean,
@@ -19,7 +20,7 @@ const handleScroll = () => {
 };
 
 const showHideNav = () => {
-	mobileMenuShow.value = mobileMenuShow.value ? false : true;
+	mobileMenuShow.value = !mobileMenuShow.value;
 };
 
 const closeMobileMenu = () => {
@@ -39,13 +40,20 @@ const handleTouchStart = (event) => {
 };
 
 const handleTouchEnd = (event) => {
-	let endY = event.changedTouches[0].clientY;
-	let diff = startY.value - endY;
+	const endY = event.changedTouches[0].clientY;
+	const diff = startY.value - endY;
 
 	if (diff > 50) {
 		mobileMenuShow.value = false;
 	}
 };
+
+useWindowEvent('keydown', (event) => {
+	if (event.key === 'Escape' && mobileMenuShow.value) {
+		closeMobileMenu();
+		hamburger.value?.focus();
+	}
+});
 
 onMounted(() => {
 	document.addEventListener('pointerdown', handleDocumentPointerDown);
@@ -59,24 +67,36 @@ onUnmounted(() => {
 </script>
 
 <template>
+	<a href="#main-content" class="skip-link access">Skip to main content</a>
 	<div id="mobile-container">
 		<div v-if="isMobile" class="mobile-menu-icon">
-			<div id="hamburger" ref="hamburger" @click="showHideNav()">
-				<div></div>
-				<div></div>
-				<div></div>
-			</div>
+			<button
+				id="hamburger"
+				ref="hamburger"
+				type="button"
+				class="access"
+				:aria-expanded="mobileMenuShow"
+				aria-controls="primary-navigation"
+				aria-label="Toggle navigation menu"
+				@click="showHideNav()"
+			>
+				<span aria-hidden="true"></span>
+				<span aria-hidden="true"></span>
+				<span aria-hidden="true"></span>
+			</button>
 			<div class="home-title">
-				<h3 class="amaranth uppercase">
-					<RouterLink to="/" title="Home">Hardwick Design</RouterLink>
-				</h3>
+				<span class="site-brand amaranth uppercase">
+					<RouterLink to="/" class="access">Hardwick Design</RouterLink>
+				</span>
 			</div>
 		</div>
 	</div>
 	<Transition name="slide-down">
 		<nav
 			v-if="!isMobile || mobileMenuShow"
+			id="primary-navigation"
 			ref="mobileNav"
+			aria-label="Primary"
 			class="russo-one"
 			:class="['navbar', { 'is-scrolled': isScrolled }, { mobile: isMobile }]"
 			@touchstart="handleTouchStart"
@@ -84,12 +104,12 @@ onUnmounted(() => {
 		>
 			<div class="nav-container">
 				<div class="menu" @click="closeMobileMenu">
-					<RouterLink to="/" title="Overview">Overview</RouterLink>
-					<RouterLink to="/websites" title="Custom Responsive Web Design & Development">Web Development</RouterLink>
-					<RouterLink to="/marketing" title="Tech Marketing Design Brochures & Documents">Marketing Assets</RouterLink>
-					<RouterLink to="/prototyping" title="3D Design, Animation, and Printing / Prototyping">3D&nbsp;Design / Prototyping</RouterLink>
-					<RouterLink to="/pdfs" title="Online and Print Catalog PDFs">Catalog&nbsp;PDFs</RouterLink>
-					<RouterLink to="/about" title="About">Contact / About</RouterLink>
+					<RouterLink to="/" class="access">Overview</RouterLink>
+					<RouterLink to="/websites" class="access">Web Development</RouterLink>
+					<RouterLink to="/marketing" class="access">Marketing Assets</RouterLink>
+					<RouterLink to="/prototyping" class="access">3D&nbsp;Design / Prototyping</RouterLink>
+					<RouterLink to="/pdfs" class="access">Catalog&nbsp;PDFs</RouterLink>
+					<RouterLink to="/about" class="access">Contact / About</RouterLink>
 				</div>
 			</div>
 		</nav>
@@ -149,6 +169,11 @@ onUnmounted(() => {
 	color: rgb(205, 228, 113);
 }
 
+.menu a:focus-visible {
+	outline: 3px solid rgb(205, 228, 113);
+	outline-offset: -3px;
+}
+
 a.router-link-active {
 	background-image: unset;
 	background-color: rgb(24, 90, 188);
@@ -196,6 +221,7 @@ a.router-link-active {
 	z-index: 2;
 	overflow: hidden;
 }
+
 #hamburger {
 	display: flex;
 	flex-direction: column;
@@ -207,11 +233,13 @@ a.router-link-active {
 	border: 1px solid rgb(170 170 170 / 50%);
 	border-radius: 100%;
 	background-color: rgb(37, 89, 150);
+	cursor: pointer;
 }
 
-#hamburger div {
-	margin: 5px;
-	border: 1px #fff solid;
+#hamburger span {
+	display: block;
+	margin: 4px;
+	border-top: 2px solid #fff;
 }
 
 .mobile.navbar {
@@ -247,5 +275,28 @@ a.router-link-active {
 
 .mobile .home-title a {
 	border: none;
+}
+
+.skip-link {
+	position: fixed;
+	top: -100px;
+	left: 1rem;
+	z-index: 2000;
+	background: var(--bg-surface);
+	color: var(--text-primary);
+	padding: 0.65rem 1.1rem;
+	border-radius: 0.5rem;
+	border: 2px solid var(--accent);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.skip-link:focus-visible {
+	top: 0.75rem;
+}
+
+.site-brand {
+	font-size: 1.17rem;
+	font-weight: 700;
 }
 </style>

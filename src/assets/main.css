@@ -1,6 +1,6 @@
 @import './base.css';
 
-#view {
+#main-content {
 	background: var(--view-bg);
 	position: relative;
 	box-shadow: rgb(18, 65, 135) 0px 3px 6px 0px;
@@ -8,6 +8,10 @@
 	overflow: hidden;
 	border-bottom: 2px solid rgb(255 0 170 / 50%);
 	z-index: 1;
+}
+
+#main-content:focus {
+	outline: none;
 }
 
 #page-layout,
@@ -68,8 +72,6 @@ h4.summary {
 	margin: 0;
 }
 
-
-
 .green {
 	text-decoration: none;
 	color: hsla(160, 100%, 37%, 1);
@@ -102,6 +104,12 @@ h4.summary {
 	border: none;
 	cursor: pointer;
 	transition: all 0.2s ease;
+}
+
+.btn:focus-visible,
+.access:focus-visible {
+	outline: 3px solid var(--accent-hover);
+	outline-offset: 2px;
 }
 
 .btn-primary {
@@ -303,13 +311,13 @@ h4.summary {
 } */
 
 @media (max-width: 767px) {
-	#view {
+	#main-content {
 		margin-bottom: 3em;
 	}
 }
 
 @media (max-width: 1023px) {
-	#view {
+	#main-content {
 		margin-top: 4em;
 	}
 }

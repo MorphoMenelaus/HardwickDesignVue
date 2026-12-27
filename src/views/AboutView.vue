@@ -13,17 +13,17 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 		<CarouselHeadlines />
 		<h1 class="page-header amaranth">About Hardwick Design</h1>
 		<div class="two-panel-grid">
-			<div class="two-panel-item" id="contact">
+			<div class="two-panel-item">
 				<Contact />
 			</div>
 			<div class="two-panel-item">
 				<div class="profile-container">
 					<div class="form-header">
 						<h2 class="amaranth text-center">Chris Hardwick</h2>
-						<h4 class="summary text-center">Designer &mdash; Developer</h4>
-						<h4 class="summary">
+						<p class="role-subtitle text-center">Designer &mdash; Developer</p>
+						<p class="summary">
 							More than 15 years experience delivering modern, clean production websites and graphic design assets with memorable branding.
-						</h4>
+						</p>
 					</div>
 					<ProfessionalProfile :bioPic="true" :quote="true" />
 				</div>
@@ -35,7 +35,7 @@ import ProfessionalProfile from '@/components/ProfessionalProfile.vue';
 </template>
 
 <style scoped>
-#view {
+#main-content {
 	padding: 1em;
 }
 
@@ -72,6 +72,20 @@ p {
 	margin-bottom: 1em;
 }
 
+p.summary,
+p.role-subtitle {
+	font-size: 1.15rem;
+	line-height: 1.25;
+	margin: 1em auto;
+}
+
+.summary,
+.role-subtitle {
+	text-indent: 0;
+	font-weight: 600;
+	margin-bottom: 0.8rem;
+}
+
 @media (max-width: 1023px) {
 	.page-header {
 		font-size: 2.2em;
@@ -82,6 +96,12 @@ p {
 	.two-panel-grid {
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1em;
+	}
+
+	p.summary,
+	p.role-subtitle {
+		/* width: 95%; */
+		font-size: 1.3rem;
 	}
 }
 </style>

@@ -193,16 +193,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<section id="contact" class="contact-section">
+	<section id="contact" class="contact-section" aria-labelledby="contact-heading">
 		<div class="container">
 			<div class="contact-wrapper">
 				<Notifications :notifyObject="notifyObject" />
 				<div class="contact-header">
 					<p class="eyebrow">Start a Conversation</p>
-					<h2 class="amaranth">Get a quote for your next project.</h2>
+					<h2 id="contact-heading" class="amaranth">Get a quote for your next project.</h2>
 					<p class="lead">Tell me a bit about what you're building &mdash; or click a quick prompt below to get started.</p>
 				</div>
-				<form class="contact-card" @submit.prevent="handleSubmit">
+				<form class="contact-card" aria-labelledby="contact-heading" @submit.prevent="handleSubmit">
+					<!-- Name & Email row unchanged -->
 					<div class="form-row-two">
 						<div class="form-group">
 							<label for="contact-name">Name</label>
@@ -214,19 +215,21 @@ onBeforeUnmount(() => {
 						</div>
 					</div>
 					<div class="suggested-block">
-						<span class="suggested-label">Suggested Messages (Click to auto-fill):</span>
-						<div class="suggested-pills">
+						<span id="suggested-messages-label" class="suggested-label">Suggested Messages (Click to auto-fill):</span>
+						<div class="suggested-pills" role="group" aria-labelledby="suggested-messages-label">
 							<button
 								v-for="item in suggestedMessages"
 								:key="item.id"
 								type="button"
-								:class="['pill-btn', { active: selectedPromptId === item.id }]"
+								:class="['pill-btn', 'access', { active: selectedPromptId === item.id }]"
+								:aria-pressed="selectedPromptId === item.id"
 								@click="applySuggestedMessage(item)"
 							>
 								{{ item.buttonText }}
 							</button>
 						</div>
 					</div>
+					<!-- Subject unchanged -->
 					<div class="form-group">
 						<label for="contact-subject">Subject</label>
 						<input id="contact-subject" v-model="form.subject" type="text" placeholder="What can we help you build?" required />
@@ -234,23 +237,32 @@ onBeforeUnmount(() => {
 					<div class="form-group">
 						<div class="label-row">
 							<label for="contact-message">Message</label>
-							<span class="char-count" :class="{ warning: remainingChars < 100 }"> {{ remainingChars }} characters remaining </span>
+							<span
+								id="contact-char-count"
+								class="char-count"
+								:class="{ warning: remainingChars < 100 }"
+								:aria-live="remainingChars < 100 ? 'polite' : 'off'"
+							>
+								{{ remainingChars }} characters remaining
+							</span>
 						</div>
 						<textarea
 							id="contact-message"
 							v-model="form.message"
 							rows="5"
 							:maxlength="MAX_CHARS"
+							aria-describedby="contact-char-count"
 							placeholder="Share your goals, timeline, or current website URL..."
 							required
 						></textarea>
 					</div>
+
 					<div class="form-footer">
 						<p class="privacy-note">
 							Your info will not be shared with anyone. See our
-							<RouterLink to="/about#privacy" title="Privacy Policy">Privacy Policy</RouterLink>.
+							<RouterLink to="/about#privacy" class="access">Privacy Policy</RouterLink>.
 						</p>
-						<button type="submit" class="btn btn-primary submit-btn email-icon">
+						<button type="submit" class="btn btn-primary submit-btn email-icon" :disabled="disabled || isRateLimited">
 							<span>Send Message</span>
 						</button>
 					</div>
